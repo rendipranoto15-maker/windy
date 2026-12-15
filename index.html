@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (sessionStorage.getItem("splashEntered") === "true") {
+      document.documentElement.classList.add("skip-splash");
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Layar Pembuka (Splash Screen) -->
+  <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+    <div class="splash-card">
+      <div class="splash-heart" aria-hidden="true">🩷</div>
+      <h2 id="splash-title" class="splash-title">Ada Pesan Kecil Untukmu</h2>
+      <p class="splash-text">Pasang suaranya sebentar ya, lalu masuk untuk membacanya.</p>
+      <button id="enter-btn" type="button" class="btn">Putar Lagu &amp; Masuk</button>
+    </div>
+  </div>
+
+  <!-- Audio Latar -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol Kontrol Musik Melayang -->
+  <button id="music-toggle" type="button" class="music-toggle" hidden aria-label="Putar atau jeda musik">
+    ⏸️ Jeda Lagu
+  </button>
+
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">❤️</a></li>
+        <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
+        <li><a href="halaman3.html">Foto</a></li>
+        <li><a href="halaman4.html">Video</a></li>
+        <li><a href="halaman5.html">Penutup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <section class="card hero-card">
+      <header class="page-header">
+        <h1 class="page-title">Untuk Windy Juliyanti, yang Selalu Cantik di Setiap Saat</h1>
+        <p class="page-subtitle">Sebuah kenangan dan pesan terakhir yang sederhana, tulus dari aku, Rendi.</p>
+      </header>
+
+      <p class="hero-text">
+        Terima kasih sudah meluangkan waktumu untuk membuka halaman ini. Di sini, aku ingin menitipkan
+        kata-kata yang sudah aku buat, potongan foto kenangan, serta video singkat yang kubuat khusus untuk terakhir
+        kalinya. Semoga saat suatu hari kamu teringat atau sedang merindukan cerita kita, tempat kecil ini selalu mudah
+        kamu buka untuk mengenang semuanya kembali dengan hangat. Terima kasih yaaaps 🩷.
+      </p>
+
+      <div class="hero-photo-wrap">
+        <img src="assets/foto-utama.jpg" alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink"
+          class="hero-photo">
+      </div>
+
+      <div class="actions-row">
+        <a href="halaman2.html" class="btn">Di sini untuk lanjut ya, Cantik &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

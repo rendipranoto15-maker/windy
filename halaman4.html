@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Video</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" type="button" class="music-toggle" hidden aria-label="Putar atau jeda musik">
+    ▶️ Putar Lagu
+  </button>
+
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
+      <ul class="nav-links">
+        <li><a href="index.html">❤️</a></li>
+        <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
+        <li><a href="halaman3.html">Foto</a></li>
+        <li><a href="halaman4.html" class="active">Video</a></li>
+        <li><a href="halaman5.html">Penutup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <header class="page-header">
+      <h1 class="page-title">Video Kenangan</h1>
+      <p class="page-subtitle">Putar klip singkat yang sudah aku buat yaaa, Windyyy, untuk mengenang kembali suasana yang
+        terekam. Terima kasih ❤️.</p>
+    </header>
+
+    <section class="video-grid" aria-label="Daftar video kenangan">
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan pertama">
+          <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Kebun Raya Bogor</strong>
+        </p>
+      </article>
+
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan kedua">
+          <source src="assets/video 2.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Kebun Raya Bogor</strong>
+        </p>
+      </article>
+
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan ketiga">
+          <source src="assets/vidio 3.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Kebun Raya Bogor</strong>
+        </p>
+      </article>
+
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan keempat">
+          <source src="assets/vidio 4.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Surya Kencana</strong>
+        </p>
+      </article>
+
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan kelima">
+          <source src="assets/vidio 5.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Photo Booth Ikan</strong>
+        </p>
+      </article>
+
+      <article class="card video-card">
+        <video controls playsinline preload="metadata" aria-label="Video kenangan keenam">
+          <source src="assets/vidio 6.mp4#t=0.1" type="video/mp4">
+          Browser Anda belum mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          <strong>Photo Booth Ikan</strong>
+        </p>
+      </article>
+
+    </section>
+
+    <div class="actions-row">
+      <a href="halaman5.html" class="btn">Lanjut ke Halaman Penutup &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

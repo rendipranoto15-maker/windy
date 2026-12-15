@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Galeri Foto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" type="button" class="music-toggle" hidden aria-label="Putar atau jeda musik">
+    ▶️ Putar Lagu
+  </button>
+
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
+      <ul class="nav-links">
+        <li><a href="index.html">❤️</a></li>
+        <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
+        <li><a href="halaman3.html" class="active">Foto</a></li>
+        <li><a href="halaman4.html">Video</a></li>
+        <li><a href="halaman5.html">Penutup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container fade-in">
+    <header class="page-header">
+      <h1 class="page-title">Galeri Foto Kenangan</h1>
+      <p class="page-subtitle">Bisa diklik fotonya ya, Windyyy, atau pilih kategori momen di bawah.</p>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Filter kategori foto">
+      <button type="button" class="filter-btn is-active" data-filter="all">Semua (18)</button>
+      <button type="button" class="filter-btn" data-filter="photobooth">Photo Booth</button>
+      <button type="button" class="filter-btn" data-filter="kebun-raya">Kebun Raya Bogor</button>
+      <button type="button" class="filter-btn" data-filter="makan">Makan Bersama</button>
+      <button type="button" class="filter-btn" data-filter="favorit">Terfavorit</button>
+    </div>
+
+    <section id="main-gallery" class="gallery-grid" aria-label="Daftar foto kenangan">
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-1.jpg" alt="Foto Booth kenangan berdua membentuk hati">
+        <span class="gallery-caption">Photo Booth First Time</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-2.jpg" alt="Foto Booth potret berdua tersenyum hangat">
+        <span class="gallery-caption">Photo Booth Blok-M</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-3.jpg" alt="Foto Booth momen seru di dalam lift">
+        <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-4.jpg" alt="Foto Booth bertema pink yang manis">
+        <span class="gallery-caption">Photo Booth Couple AEON</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-5.jpg" alt="Foto Booth tatapan hangat berdua">
+        <span class="gallery-caption">Photo Booth Blok-M</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="photobooth">
+        <img src="assets/foto-booth-6.jpg" alt="Foto Booth pose semangat berdua di dalam lift">
+        <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="kebun-raya">
+        <img src="assets/kebun-raya-2.jpg" alt="Momen seru naik skuter listrik di Kebun Raya Bogor">
+        <span class="gallery-caption">Kebun Raya Bogor</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="kebun-raya">
+        <img src="assets/kebun-raya-1.jpg" alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue">
+        <span class="gallery-caption">Kebun Raya Bogor</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="kebun-raya">
+        <img src="assets/kebun-raya-3.jpg" alt="Swafoto berdua memakai helm skuter di Kebun Raya Bogor">
+        <span class="gallery-caption">Kebun Raya Bogor</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-1.jpg" alt="Momen makan bersama kue berdua">
+        <span class="gallery-caption">Makan di Cafe Komun</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-2.jpg" alt="Momen makan bersama malam hari di area outdoor">
+        <span class="gallery-caption">Makan Wizzmie</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-3.jpg" alt="Swafoto berdua saat makan bersama di restoran">
+        <span class="gallery-caption">Makan Sushi</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-4.jpg" alt="Momen hangat makan bersama di tempat makan">
+        <span class="gallery-caption">Makan di Marakas Ramen</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-6.jpg" alt="Swafoto berdua saat makan malam bersama">
+        <span class="gallery-caption">Makan Waroeng Steak</span>
+      </button>
+
+      <button type="button" class="gallery-item" data-category="makan">
+        <img src="assets/makan-bersama-5.jpg" alt="Momen santai makan bersama di kafe">
+        <span class="gallery-caption">Makan untuk Terakhir Kalinya</span>
+      </button>
+    </section>
+
+    <section id="favorite-section" class="favorite-section" aria-labelledby="favorite-title">
+      <header class="section-header">
+        <h2 id="favorite-title" class="section-title">Foto Terfavorit Akuuu</h2>
+        <p class="section-subtitle">Tiga foto spesial yang selalu menjadi favoritku tersendiri.</p>
+      </header>
+
+      <div class="gallery-grid" aria-label="Daftar foto terfavorit">
+        <button type="button" class="gallery-item" data-category="favorit">
+          <img src="assets/favorit-1.jpg" alt="Foto terfavorit pertama memegang buket bunga pink">
+          <span class="gallery-caption">Foto Terfavorit</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="favorit">
+          <img src="assets/favorit-2.jpg" alt="Foto terfavorit kedua swafoto manis">
+          <span class="gallery-caption">Foto Terfavorit</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="favorit">
+          <img src="assets/favorit-3.jpg" alt="Foto terfavorit ketiga memeluk boneka pink">
+          <span class="gallery-caption">Foto Terfavorit</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="actions-row">
+      <a href="halaman4.html" class="btn">Lanjut ke Halaman Video, Windyyy &rarr;</a>
+    </div>
+  </main>
+
+  <!-- Modal Perbesaran Foto -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="lightbox-caption">
+    <div class="lightbox-content">
+      <button id="lightbox-close" type="button" class="lightbox-close"
+        aria-label="Tutup pratinjau foto">&times;</button>
+      <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev"
+        aria-label="Foto sebelumnya">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next"
+        aria-label="Foto berikutnya">&rsaquo;</button>
+      <div class="lightbox-meta">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

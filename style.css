@@ -1,0 +1,943 @@
+/* =========================================================
+   Tema Pink Hangat - Stylesheet Utama
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --pink-utama: #ff69b4;
+  --pink-hover: #e5539d;
+  --pink-muda: #fff0f5;
+  --pink-kartu: #ffffff;
+  --pink-aksen: #ffd6e7;
+  --pink-border: #ffb6d5;
+  --pink-tua: #c71585;
+  --teks-utama: #4a2338;
+  --teks-lembut: #7a4964;
+  --bayangan: 0 10px 28px rgba(199, 21, 133, 0.12);
+  --bayangan-hover: 0 14px 34px rgba(199, 21, 133, 0.18);
+  --radius-kartu: 22px;
+  --radius-pill: 9999px;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--pink-muda);
+  background-image:
+    radial-gradient(circle at top right, #ffe0ee 0%, transparent 42%),
+    radial-gradient(circle at bottom left, #ffe6f0 0%, transparent 45%);
+  color: var(--teks-utama);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animasi lembut saat halaman dibuka */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+  .floating-petals {
+    display: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Efek hati lembut mengambang di latar belakang */
+.floating-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.navbar,
+.container,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  bottom: -2rem;
+  color: var(--pink-utama);
+  opacity: 0;
+  user-select: none;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.24;
+  }
+  80% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateY(-108vh) translateX(24px) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+/* Navigasi Atas */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pink-aksen);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--pink-tua);
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--teks-utama);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background-color: var(--pink-aksen);
+  color: var(--pink-tua);
+}
+
+.nav-links a.active {
+  background-color: var(--pink-utama);
+  color: #ffffff;
+}
+
+/* Wadah Utama */
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 3rem;
+  flex: 1;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 700;
+  color: var(--pink-tua);
+  line-height: 1.22;
+  margin-bottom: 0.75rem;
+}
+
+.page-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: var(--teks-lembut);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Kartu Umum */
+.card {
+  background-color: var(--pink-kartu);
+  border: 1px solid var(--pink-aksen);
+  border-radius: var(--radius-kartu);
+  box-shadow: var(--bayangan);
+  padding: 2rem;
+}
+
+/* Tombol Pill */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.85rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--pink-utama);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 16px rgba(255, 105, 180, 0.28);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--pink-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(199, 21, 133, 0.28);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--pink-tua);
+  border: 2px solid var(--pink-utama);
+  box-shadow: none;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--pink-aksen);
+  color: var(--pink-tua);
+  box-shadow: none;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+/* Halaman Utama (index.html) */
+.hero-card {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.hero-text {
+  font-size: 1.08rem;
+  color: var(--teks-utama);
+  max-width: 600px;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-photo-wrap {
+  margin: 0 auto;
+  max-width: 580px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--pink-aksen);
+  box-shadow: 0 8px 24px rgba(199, 21, 133, 0.14);
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Halaman Kata-Kata (halaman2.html) */
+.quote-card {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+
+.quote-badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--pink-muda);
+  border: 1px solid var(--pink-border);
+  color: var(--pink-tua);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.4rem;
+}
+
+.quote-box {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.quote-box.is-changing {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.quote-text {
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  font-weight: 600;
+  color: var(--pink-tua);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.quote-text p + p {
+  margin-top: 1rem;
+}
+
+.quote-author {
+  font-size: 0.98rem;
+  color: var(--teks-lembut);
+  font-style: italic;
+}
+
+.quote-actions {
+  margin-top: 1.25rem;
+}
+
+.quote-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+
+.quote-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--pink-border);
+  background-color: var(--pink-muda);
+  color: var(--pink-tua);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.quote-dot:hover {
+  background-color: var(--pink-aksen);
+  transform: translateY(-1px);
+}
+
+.quote-dot.is-active {
+  background-color: var(--pink-utama);
+  border-color: var(--pink-utama);
+  color: #ffffff;
+}
+
+/* Halaman Galeri Foto (halaman3.html) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--pink-border);
+  background-color: #ffffff;
+  color: var(--teks-utama);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-btn:hover {
+  background-color: var(--pink-aksen);
+  color: var(--pink-tua);
+  transform: translateY(-1px);
+}
+
+.filter-btn.is-active {
+  background-color: var(--pink-utama);
+  border-color: var(--pink-utama);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.28);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  background-color: #ffffff;
+  border: 1px solid var(--pink-aksen);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--bayangan);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: var(--pink-muda);
+  padding: 0.4rem;
+  display: block;
+}
+
+.gallery-caption {
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pink-tua);
+}
+
+.favorite-section {
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 2px dashed var(--pink-aksen);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 700;
+  color: var(--pink-tua);
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--teks-lembut);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(45, 12, 30, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 999;
+}
+
+.lightbox.is-open {
+  display: flex;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 820px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.lightbox-content img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.85rem;
+}
+
+.lightbox-caption {
+  color: var(--pink-tua);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.lightbox-counter {
+  font-size: 0.85rem;
+  color: var(--teks-lembut);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: rgba(255, 105, 180, 0.92);
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.lightbox-nav:hover {
+  background-color: var(--pink-hover);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-prev {
+  left: 14px;
+}
+
+.lightbox-next {
+  right: 14px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: var(--pink-utama);
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background-color: var(--pink-hover);
+}
+
+/* Halaman Video (halaman4.html) */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.video-card {
+  padding: 1.25rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--bayangan-hover);
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 14px;
+  background-color: #2b1320;
+  display: block;
+  border: 2px solid var(--pink-aksen);
+}
+
+.video-caption {
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--teks-lembut);
+  text-align: center;
+}
+
+.video-caption strong {
+  color: var(--pink-tua);
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 1.02rem;
+}
+
+/* Halaman Penutup (halaman5.html) */
+.closing-card {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.75rem 2rem;
+}
+
+.closing-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--pink-muda);
+  border: 2px solid var(--pink-border);
+  color: var(--pink-utama);
+  font-size: 1.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.closing-message {
+  font-size: 1.08rem;
+  color: var(--teks-utama);
+  margin-bottom: 1rem;
+}
+
+.closing-signature {
+  font-weight: 700;
+  color: var(--pink-tua);
+  font-size: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--teks-lembut);
+  border-top: 1px solid var(--pink-aksen);
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 640px) {
+  .navbar {
+    position: static;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .nav-brand {
+    font-size: 1.05rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    padding: 0.38rem 0.72rem;
+  }
+
+  .container {
+    padding: 1.35rem 0.9rem 2rem;
+  }
+
+  .page-header {
+    margin-bottom: 1.4rem;
+  }
+
+  .card,
+  .quote-card,
+  .closing-card {
+    padding: 1.35rem 1.05rem;
+    border-radius: 18px;
+  }
+
+  .hero-text,
+  .closing-message {
+    font-size: 0.98rem;
+  }
+
+  .quote-text {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+
+  .quote-card .actions-row {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+
+  .quote-card .actions-row .btn {
+    width: auto;
+    max-width: none;
+    flex: 1;
+    padding: 0.72rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .filter-bar {
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-btn {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .gallery-item {
+    border-radius: 14px;
+  }
+
+  .gallery-caption {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  .favorite-section {
+    margin-top: 2.1rem;
+    padding-top: 1.6rem;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .video-card {
+    padding: 0.95rem;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 290px;
+    padding: 0.78rem 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .lightbox {
+    padding: 0.75rem;
+  }
+
+  .lightbox-content {
+    padding: 0.75rem;
+    border-radius: 16px;
+  }
+
+  .lightbox-content img {
+    max-height: 68vh;
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .lightbox-prev {
+    left: 6px;
+  }
+
+  .lightbox-next {
+    right: 6px;
+  }
+
+  .lightbox-close {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================================================
+   Splash Screen & Kontrol Musik Melayang
+   ========================================================= */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at top, #ffe0ee 0%, var(--pink-muda) 65%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.splash-overlay.is-hidden,
+html.skip-splash .splash-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.skip-splash .splash-overlay {
+  display: none;
+}
+
+.splash-card {
+  max-width: 460px;
+  width: 100%;
+  background-color: var(--pink-kartu);
+  border: 1px solid var(--pink-aksen);
+  border-radius: var(--radius-kartu);
+  box-shadow: var(--bayangan);
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+}
+
+.splash-heart {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--pink-tua);
+  margin-bottom: 0.6rem;
+}
+
+.splash-text {
+  color: var(--teks-lembut);
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+}
+
+.music-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1500;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--pink-border);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--pink-tua);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--bayangan);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  background-color: var(--pink-aksen);
+  transform: translateY(-2px);
+}
+
+.music-toggle.is-playing {
+  border-color: var(--pink-utama);
+}
+
+@media (max-width: 640px) {
+  .splash-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .music-toggle {
+    right: 14px;
+    bottom: 14px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.82rem;
+  }
+}
