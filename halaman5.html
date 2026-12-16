@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
+  <meta name="theme-color" content="#681a3d">
   <title>Penutup</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,15 +19,25 @@
 
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
-      <ul class="nav-links">
+      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <div class="nav-mobile-meta">
+        <span class="nav-current-pill">5/5 &bull; Penutup</span>
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul id="nav-menu" class="nav-links">
         <li><a href="index.html">❤️</a></li>
         <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
         <li><a href="halaman3.html">Foto</a></li>
         <li><a href="halaman4.html">Video</a></li>
-        <li><a href="halaman5.html" class="active">Penutup</a></li>
+        <li><a href="halaman5.html" class="active" aria-current="page">Penutup</a></li>
       </ul>
     </nav>
+    <div class="story-progress" aria-hidden="true">
+      <span class="story-progress-fill" style="width: 100%"></span>
+    </div>
   </header>
 
   <main class="container fade-in">
@@ -35,6 +45,7 @@
       <div class="closing-icon" aria-hidden="true">&hearts;</div>
 
       <header class="page-header">
+        <span class="chapter-badge">Chapter 05 &bull; Penutup</span>
         <h1 class="page-title">TERIMA KASIH</h1>
       </header>
 
@@ -53,13 +64,15 @@
 
       <p class="closing-signature">Dengan ini, aku tidak akan melupakanmu dan kembalilah jika kamu ingin kembali.</p>
 
-      <div class="actions-row">
-        <a href="index.html" class="btn">&larr; Kembali ke Halaman Utama</a>
+      <div class="actions-row page-nav-actions">
+        <a href="halaman4.html" class="btn btn-outline">&larr; Kembali ke Video</a>
+        <a href="index.html" class="btn">Kembali ke Halaman Utama &hearts;</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
     <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
   </footer>
 

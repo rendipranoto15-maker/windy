@@ -4,8 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
-  <title>❤️</title>
+  <meta name="theme-color" content="#681a3d">
+  <title>Something Special For You — Windy Juliyanti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
     if (sessionStorage.getItem("splashEntered") === "true") {
@@ -15,13 +20,26 @@
 </head>
 
 <body>
-  <!-- Layar Pembuka (Splash Screen) -->
+  <!-- Layar Pembuka Cinematic Romantic (Splash Screen) -->
   <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+    <div id="splash-ambiance" class="splash-ambiance" aria-hidden="true"></div>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
     <div class="splash-card">
-      <div class="splash-heart" aria-hidden="true">🩷</div>
-      <h2 id="splash-title" class="splash-title">Ada Pesan Kecil Untukmu</h2>
-      <p class="splash-text">Pasang suaranya sebentar ya, lalu masuk untuk membacanya.</p>
-      <button id="enter-btn" type="button" class="btn">Putar Lagu &amp; Masuk</button>
+      <p class="splash-eyebrow">A Cinematic Memory</p>
+      <h2 id="splash-title" class="splash-title">Something Special For You</h2>
+      <h1 class="splash-name">Windy Juliyanti</h1>
+      <div class="splash-divider" aria-hidden="true"><span>♥</span></div>
+      <p class="splash-typing-wrap">
+        <span id="splash-typing" class="splash-typing"
+          data-text="Setiap momen yang pernah kita lewati bersama akan selalu menjadi cerita terindah yang tersimpan hangat di dalam hati."></span><span
+          class="typing-cursor" aria-hidden="true">|</span>
+      </p>
+      <button id="enter-btn" type="button" class="splash-btn">
+        <span>Open Your Story</span>
+        <span class="splash-btn-heart" aria-hidden="true">♡</span>
+      </button>
+      <p class="splash-hint">Sentuh layar atau klik tombol untuk memulai kisah &amp; memutar lagu</p>
     </div>
   </div>
 
@@ -37,23 +55,36 @@
 
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">❤️</a></li>
+      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <div class="nav-mobile-meta">
+        <span class="nav-current-pill">1/5 &bull; Beranda</span>
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">❤️</a></li>
         <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
         <li><a href="halaman3.html">Foto</a></li>
         <li><a href="halaman4.html">Video</a></li>
         <li><a href="halaman5.html">Penutup</a></li>
       </ul>
     </nav>
+    <div class="story-progress" aria-hidden="true">
+      <span class="story-progress-fill" style="width: 20%"></span>
+    </div>
   </header>
 
   <main class="container fade-in">
     <section class="card hero-card">
       <header class="page-header">
+        <span class="chapter-badge">Chapter 01 &bull; Halaman Utama</span>
         <h1 class="page-title">Untuk Windy Juliyanti, yang Selalu Cantik di Setiap Saat</h1>
         <p class="page-subtitle">Sebuah kenangan dan pesan terakhir yang sederhana, tulus dari aku, Rendi.</p>
       </header>
+
+      <div class="romantic-divider" aria-hidden="true"><span>✦</span></div>
 
       <p class="hero-text">
         Terima kasih sudah meluangkan waktumu untuk membuka halaman ini. Di sini, aku ingin menitipkan
@@ -67,13 +98,14 @@
           class="hero-photo">
       </div>
 
-      <div class="actions-row">
+      <div class="actions-row page-nav-actions">
         <a href="halaman2.html" class="btn">Di sini untuk lanjut ya, Cantik &rarr;</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
     <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
   </footer>
 

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
+  <meta name="theme-color" content="#681a3d">
   <title>Pesan &amp; Kesan - Pesan Terakhir</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,27 +19,68 @@
 
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
-      <ul class="nav-links">
+      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <div class="nav-mobile-meta">
+        <span class="nav-current-pill">2/5 &bull; Pesan</span>
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul id="nav-menu" class="nav-links">
         <li><a href="index.html">❤️</a></li>
-        <li><a href="halaman2.html" class="active">Pesan &amp; Kesan</a></li>
+        <li><a href="halaman2.html" class="active" aria-current="page">Pesan &amp; Kesan</a></li>
         <li><a href="halaman3.html">Foto</a></li>
         <li><a href="halaman4.html">Video</a></li>
         <li><a href="halaman5.html">Penutup</a></li>
       </ul>
     </nav>
+    <div class="story-progress" aria-hidden="true">
+      <span class="story-progress-fill" style="width: 40%"></span>
+    </div>
   </header>
 
   <main class="container fade-in">
     <header class="page-header">
+      <span class="chapter-badge">Chapter 02 &bull; Pesan &amp; Kesan</span>
       <h1 class="page-title">Final Chapter</h1>
       <p class="page-subtitle">Kita sudah udahan ya, Windyyy?</p>
     </header>
 
-    <section class="card quote-card" aria-live="polite">
-      <span id="quote-counter" class="quote-badge">Pesan 1 dari 5</span>
+    <section class="love-letter-stage" aria-label="Surat Cinta Digital">
+      <div class="love-letter-glow" aria-hidden="true"></div>
+      <div id="letter-hearts" class="letter-hearts" aria-hidden="true"></div>
 
-      <div id="quote-box" class="quote-box">
+      <!-- Amplop Pembuka Surat -->
+      <div id="letter-envelope" class="envelope-wrapper">
+        <button id="open-envelope-btn" type="button" class="envelope-btn"
+          aria-label="Buka amplop surat untuk Windy Juliyanti">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter-preview">
+            <span class="envelope-preview-script">Untuk Windy...</span>
+            <span class="envelope-preview-lines"></span>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal" aria-hidden="true">♥</span>
+        </button>
+        <p class="envelope-recipient">Untuk Windy Juliyanti</p>
+        <p class="envelope-cta">Sentuh amplop untuk membuka pesan ♡</p>
+      </div>
+
+      <section id="love-letter-card" class="card quote-card love-letter-card is-locked" aria-live="polite">
+        <div class="letter-top-meta">
+          <span class="letter-salutation">My Dearest Windy,</span>
+          <div class="letter-progress-group">
+            <span id="quote-counter" class="quote-badge">1 / 5</span>
+            <div class="letter-progress-track" aria-hidden="true">
+              <span id="letter-progress-fill" class="letter-progress-fill" style="width: 20%"></span>
+            </div>
+          </div>
+        </div>
+        <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+
+        <div id="quote-box" class="quote-box">
         <!-- Daftar semua kutipan langsung di sini (bisa diubah atau ditambah) -->
         <div class="quote-slide">
           <blockquote class="quote-text">
@@ -139,18 +180,21 @@
 
       <div id="quote-dots" class="quote-dots" aria-label="Pilih nomor pesan"></div>
 
-      <div class="actions-row">
-        <button id="prev-quote" type="button" class="btn btn-outline">&larr; Sebelumnya</button>
-        <button id="next-quote" type="button" class="btn">Berikutnya &rarr;</button>
+      <div class="actions-row letter-controls">
+        <button id="prev-quote" type="button" class="btn btn-outline">&larr; Previous</button>
+        <button id="next-quote" type="button" class="btn">Next &rarr;</button>
       </div>
+      </section>
     </section>
 
-    <div class="actions-row">
-      <a href="halaman3.html" class="btn btn-outline">Lihat Galeri Foto &rarr;</a>
+    <div class="actions-row page-nav-actions">
+      <a href="index.html" class="btn btn-outline">&larr; Kembali ke Beranda</a>
+      <a href="halaman3.html" class="btn">Lihat Galeri Foto &rarr;</a>
     </div>
   </main>
 
   <footer class="site-footer">
+    <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
     <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
   </footer>
 

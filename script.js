@@ -4,6 +4,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initSplashMusic();
+  initMobileNav();
+  initPageTransitions();
+  initScrollReveal();
   initFloatingPetals();
   initQuotesPage();
   initGalleryLightbox();
@@ -38,20 +41,66 @@ function initFloatingPetals() {
 }
 
 /**
- * Mengatur kartu pesan, tombol indikator angka, dan navigasi keyboard di halaman2.html
+ * Mengatur surat cinta digital (amplop pembuka, typing halus, kemunculan bertahap, progres 1/5–5/5) di halaman2.html
  */
 function initQuotesPage() {
-  const quoteSlides = document.querySelectorAll(".quote-slide");
+  const quoteSlides = Array.from(document.querySelectorAll(".quote-slide"));
   const quoteCounterEl = document.getElementById("quote-counter");
+  const progressFillEl = document.getElementById("letter-progress-fill");
   const quoteBoxEl = document.getElementById("quote-box");
   const quoteDotsEl = document.getElementById("quote-dots");
   const prevBtn = document.getElementById("prev-quote");
   const nextBtn = document.getElementById("next-quote");
+  const envelopeEl = document.getElementById("letter-envelope");
+  const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+  const letterCard = document.getElementById("love-letter-card");
+  const letterHeartsEl = document.getElementById("letter-hearts");
 
   if (!quoteSlides.length || !prevBtn || !nextBtn) return;
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let currentIndex = 0;
   const dotButtons = [];
+  let activeTimers = [];
+
+  function clearSlideTimers() {
+    activeTimers.forEach((id) => window.clearTimeout(id));
+    activeTimers = [];
+  }
+
+  function getSlideBlocks(slide) {
+    const blocks = [];
+    slide.querySelectorAll(".quote-text").forEach((qt) => {
+      const paragraphs = qt.querySelectorAll("p");
+      if (paragraphs.length) {
+        paragraphs.forEach((p) => blocks.push(p));
+      } else {
+        blocks.push(qt);
+      }
+    });
+    return blocks;
+  }
+
+  // Simpan teks asli tiap paragraf/kutipan agar animasi typing tidak pernah merusak isi pesan
+  quoteSlides.forEach((slide) => {
+    getSlideBlocks(slide).forEach((block) => {
+      block.dataset.fullText = block.textContent.trim();
+    });
+  });
+
+  if (letterHeartsEl && !reducedMotion) {
+    const heartCount = window.innerWidth <= 640 ? 6 : 10;
+    for (let i = 0; i < heartCount; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "letter-heart-particle";
+      heart.textContent = i % 2 === 0 ? "♥" : "♡";
+      heart.style.left = `${(i * 10.2 + 5) % 94}%`;
+      heart.style.fontSize = `${0.85 + (i % 3) * 0.25}rem`;
+      heart.style.animationDuration = `${8 + (i % 4) * 2.2}s`;
+      heart.style.animationDelay = `${-(i * 1.4)}s`;
+      letterHeartsEl.appendChild(heart);
+    }
+  }
 
   if (quoteDotsEl) {
     quoteSlides.forEach((_, index) => {
@@ -71,6 +120,56 @@ function initQuotesPage() {
     });
   }
 
+  function animateSlideText(slide) {
+    clearSlideTimers();
+    const blocks = getSlideBlocks(slide);
+    if (!blocks.length) return;
+
+    blocks.forEach((block) => {
+      if (block.dataset.fullText !== undefined) {
+        block.textContent = block.dataset.fullText;
+      }
+      block.classList.remove("letter-line-reveal", "is-shown");
+    });
+
+    if (reducedMotion) return;
+
+    // Efek typing halus pada baris pembuka pesan, diikuti kemunculan bertahap paragraf berikutnya
+    const firstBlock = blocks[0];
+    const leadText = firstBlock.dataset.fullText || firstBlock.textContent;
+    const isShortLead = leadText.length <= 120;
+
+    if (isShortLead) {
+      firstBlock.textContent = "";
+      let pos = 0;
+      const stepMs = leadText.length > 60 ? 22 : 30;
+      const typeChar = () => {
+        if (slide.hidden) {
+          firstBlock.textContent = leadText;
+          return;
+        }
+        pos += 1;
+        firstBlock.textContent = leadText.slice(0, pos);
+        if (pos < leadText.length) {
+          activeTimers.push(window.setTimeout(typeChar, stepMs));
+        }
+      };
+      activeTimers.push(window.setTimeout(typeChar, 90));
+    } else {
+      firstBlock.classList.add("letter-line-reveal");
+      activeTimers.push(window.setTimeout(() => firstBlock.classList.add("is-shown"), 60));
+    }
+
+    const baseDelay = isShortLead ? Math.min(leadText.length * 24 + 140, 1200) : 220;
+    blocks.slice(1).forEach((block, idx) => {
+      block.classList.add("letter-line-reveal");
+      const timerId = window.setTimeout(() => {
+        block.classList.add("is-shown");
+      }, baseDelay + idx * 170);
+      activeTimers.push(timerId);
+    });
+  }
+
   function renderQuote(animate = false) {
     const updateContent = () => {
       quoteSlides.forEach((slide, index) => {
@@ -81,10 +180,18 @@ function initQuotesPage() {
         dot.setAttribute("aria-current", index === currentIndex ? "true" : "false");
       });
       if (quoteCounterEl) {
-        quoteCounterEl.textContent = `Pesan ${currentIndex + 1} dari ${quoteSlides.length}`;
+        quoteCounterEl.textContent = `${currentIndex + 1} / ${quoteSlides.length}`;
+      }
+      if (progressFillEl) {
+        progressFillEl.style.width = `${((currentIndex + 1) / quoteSlides.length) * 100}%`;
       }
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === quoteSlides.length - 1;
+
+      const activeSlide = quoteSlides[currentIndex];
+      if (activeSlide && (!letterCard || !letterCard.classList.contains("is-locked"))) {
+        animateSlideText(activeSlide);
+      }
     };
 
     if (!animate || !quoteBoxEl) {
@@ -92,11 +199,12 @@ function initQuotesPage() {
       return;
     }
 
+    clearSlideTimers();
     quoteBoxEl.classList.add("is-changing");
     window.setTimeout(() => {
       updateContent();
       quoteBoxEl.classList.remove("is-changing");
-    }, 180);
+    }, 220);
   }
 
   prevBtn.addEventListener("click", () => {
@@ -114,6 +222,7 @@ function initQuotesPage() {
   });
 
   document.addEventListener("keydown", (event) => {
+    if (letterCard && letterCard.classList.contains("is-locked")) return;
     if (event.key === "ArrowLeft" && currentIndex > 0) {
       currentIndex -= 1;
       renderQuote(true);
@@ -139,7 +248,37 @@ function initQuotesPage() {
     }
   );
 
-  renderQuote(false);
+  // Amplop pembuka surat saat halaman pesan dibuka pertama kali
+  if (envelopeEl && openEnvelopeBtn && letterCard) {
+    let envelopeOpening = false;
+    renderQuote(false);
+
+    openEnvelopeBtn.addEventListener("click", () => {
+      if (envelopeOpening) return;
+      envelopeOpening = true;
+
+      if (reducedMotion) {
+        envelopeEl.remove();
+        letterCard.classList.remove("is-locked");
+        renderQuote(false);
+        return;
+      }
+
+      envelopeEl.classList.add("is-opening");
+      window.setTimeout(() => {
+        envelopeEl.classList.add("is-fading-out");
+      }, 620);
+
+      window.setTimeout(() => {
+        envelopeEl.remove();
+        letterCard.classList.remove("is-locked");
+        letterCard.classList.add("is-entering");
+        renderQuote(false);
+      }, 1020);
+    });
+  } else {
+    renderQuote(false);
+  }
 }
 
 /**
@@ -150,6 +289,7 @@ function initGalleryLightbox() {
   const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
   const mainGallery = document.getElementById("main-gallery");
   const favoriteSection = document.getElementById("favorite-section");
+  const galleryStatus = document.getElementById("gallery-status");
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
@@ -161,12 +301,13 @@ function initGalleryLightbox() {
   if (!galleryItems.length || !lightbox || !lightboxImg || !closeBtn) return;
 
   let activeIndex = 0;
+  let filterTimerId = 0;
 
   function getVisibleItems() {
     return galleryItems.filter((item) => !item.hidden && !item.closest("[hidden]"));
   }
 
-  function showLightboxAt(index) {
+  function showLightboxAt(index, animateSwitch = false) {
     const visible = getVisibleItems();
     if (!visible.length) return;
     activeIndex = (index + visible.length) % visible.length;
@@ -175,19 +316,31 @@ function initGalleryLightbox() {
     const captionEl = item.querySelector(".gallery-caption");
     if (!img) return;
 
-    lightboxImg.src = img.getAttribute("src");
-    lightboxImg.alt = img.getAttribute("alt") || "";
-    lightboxCaption.textContent = captionEl ? captionEl.textContent.trim() : lightboxImg.alt;
-    if (lightboxCounter) {
-      lightboxCounter.textContent = `${activeIndex + 1} dari ${visible.length}`;
+    const applyPhoto = () => {
+      lightboxImg.src = img.getAttribute("src");
+      lightboxImg.alt = img.getAttribute("alt") || "";
+      lightboxCaption.textContent = captionEl ? captionEl.textContent.trim() : lightboxImg.alt;
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeIndex + 1} dari ${visible.length}`;
+      }
+      lightboxImg.classList.remove("is-switching");
+    };
+
+    if (!animateSwitch) {
+      applyPhoto();
+      return;
     }
+
+    lightboxImg.classList.add("is-switching");
+    window.setTimeout(applyPhoto, 140);
   }
 
   function openLightboxForItem(item) {
     const visible = getVisibleItems();
     const index = visible.indexOf(item);
     if (index === -1) return;
-    showLightboxAt(index);
+    showLightboxAt(index, false);
+    document.body.style.overflow = "hidden";
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
     closeBtn.focus();
@@ -196,31 +349,66 @@ function initGalleryLightbox() {
   function closeLightbox() {
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.src = "";
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      if (!lightbox.classList.contains("is-open")) {
+        lightboxImg.src = "";
+      }
+    }, 280);
   }
+
+  const categoryLabels = {
+    all: "Menampilkan semua 18 foto kenangan",
+    photobooth: "Menampilkan 6 foto momen Photo Booth",
+    "kebun-raya": "Menampilkan 3 foto momen Kebun Raya Bogor",
+    makan: "Menampilkan 6 foto momen Makan Bersama",
+    favorit: "Menampilkan 3 foto Terfavorit"
+  };
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const category = btn.getAttribute("data-filter");
       filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-      if (mainGallery) {
-        mainGallery.hidden = category === "favorit";
-      }
-      if (favoriteSection) {
-        favoriteSection.hidden = category !== "all" && category !== "favorit";
-      }
+      window.clearTimeout(filterTimerId);
+      if (mainGallery) mainGallery.classList.add("is-filtering");
+      if (favoriteSection) favoriteSection.classList.add("is-filtering");
 
-      galleryItems.forEach((item) => {
-        const itemCat = item.getAttribute("data-category");
-        if (category === "all") {
-          item.hidden = false;
-        } else if (category === "favorit") {
-          item.hidden = itemCat !== "favorit";
-        } else {
-          item.hidden = itemCat !== category;
+      filterTimerId = window.setTimeout(() => {
+        if (mainGallery) {
+          mainGallery.hidden = category === "favorit";
         }
-      });
+        if (favoriteSection) {
+          favoriteSection.hidden = category !== "all" && category !== "favorit";
+        }
+
+        galleryItems.forEach((item) => {
+          const itemCat = item.getAttribute("data-category");
+          if (category === "all") {
+            item.hidden = false;
+          } else if (category === "favorit") {
+            item.hidden = itemCat !== "favorit";
+          } else {
+            item.hidden = itemCat !== category;
+          }
+          if (!item.hidden) {
+            item.classList.add("is-visible");
+          }
+        });
+
+        if (favoriteSection && !favoriteSection.hidden) {
+          favoriteSection.querySelectorAll(".reveal-on-scroll").forEach((el) => {
+            el.classList.add("is-visible");
+          });
+        }
+
+        if (galleryStatus) {
+          galleryStatus.textContent = categoryLabels[category] || "";
+        }
+
+        if (mainGallery) mainGallery.classList.remove("is-filtering");
+        if (favoriteSection) favoriteSection.classList.remove("is-filtering");
+      }, 170);
     });
   });
 
@@ -229,10 +417,10 @@ function initGalleryLightbox() {
   });
 
   if (prevPhotoBtn) {
-    prevPhotoBtn.addEventListener("click", () => showLightboxAt(activeIndex - 1));
+    prevPhotoBtn.addEventListener("click", () => showLightboxAt(activeIndex - 1, true));
   }
   if (nextPhotoBtn) {
-    nextPhotoBtn.addEventListener("click", () => showLightboxAt(activeIndex + 1));
+    nextPhotoBtn.addEventListener("click", () => showLightboxAt(activeIndex + 1, true));
   }
 
   closeBtn.addEventListener("click", closeLightbox);
@@ -248,19 +436,19 @@ function initGalleryLightbox() {
     if (event.key === "Escape") {
       closeLightbox();
     } else if (event.key === "ArrowLeft") {
-      showLightboxAt(activeIndex - 1);
+      showLightboxAt(activeIndex - 1, true);
     } else if (event.key === "ArrowRight") {
-      showLightboxAt(activeIndex + 1);
+      showLightboxAt(activeIndex + 1, true);
     }
   });
 
   attachHorizontalSwipe(
     lightbox,
     () => {
-      if (lightbox.classList.contains("is-open")) showLightboxAt(activeIndex + 1);
+      if (lightbox.classList.contains("is-open")) showLightboxAt(activeIndex + 1, true);
     },
     () => {
-      if (lightbox.classList.contains("is-open")) showLightboxAt(activeIndex - 1);
+      if (lightbox.classList.contains("is-open")) showLightboxAt(activeIndex - 1, true);
     }
   );
 }
@@ -299,41 +487,360 @@ function attachHorizontalSwipe(element, onSwipeLeft, onSwipeRight, threshold = 4
 }
 
 /**
- * Otomatis menjeda video lain dan musik latar saat salah satu video diputar di halaman4.html
+ * Format detik menjadi mm:ss
  */
-function initVideoPlayers() {
-  const videos = Array.from(document.querySelectorAll(".video-card video"));
-  const bgMusic = document.getElementById("bg-music");
-  if (!videos.length) return;
-
-  videos.forEach((video) => {
-    video.addEventListener("play", () => {
-      if (bgMusic && !bgMusic.paused) {
-        bgMusic.pause();
-      }
-      videos.forEach((other) => {
-        if (other !== video && !other.paused) {
-          other.pause();
-        }
-      });
-    });
-  });
+function formatMediaTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
 /**
- * Mengatur layar pembuka (splash screen) dan tombol musik melayang
+ * Mengatur pemutar video cinematic utama, kontrol play/pause/volume/fullscreen, dan daftar thumbnail di halaman4.html
+ */
+function initVideoPlayers() {
+  const mainVideo = document.getElementById("main-video");
+  const playerBox = document.getElementById("cinema-player-box");
+  const cinemaScreen = document.getElementById("cinema-screen");
+  const centerPlayBtn = document.getElementById("cinema-center-play");
+  const playBtn = document.getElementById("video-play-btn");
+  const seekBar = document.getElementById("video-seek");
+  const currentTimeEl = document.getElementById("video-current-time");
+  const durationEl = document.getElementById("video-duration");
+  const muteBtn = document.getElementById("video-mute-btn");
+  const volumeBar = document.getElementById("video-volume");
+  const fullscreenBtn = document.getElementById("video-fullscreen-btn");
+  const episodeEl = document.getElementById("cinema-episode");
+  const titleEl = document.getElementById("cinema-title");
+  const captionEl = document.getElementById("cinema-caption");
+  const thumbCards = Array.from(document.querySelectorAll(".video-thumb-card"));
+  const bgMusic = document.getElementById("bg-music");
+
+  if (!mainVideo) return;
+
+  let isSeeking = false;
+  let switchTimerId = 0;
+
+  function syncPlayState() {
+    const isPaused = mainVideo.paused || mainVideo.ended;
+    if (playBtn) {
+      playBtn.innerHTML = isPaused ? "&#9654; Putar" : "&#10074;&#10074; Jeda";
+      playBtn.setAttribute("aria-label", isPaused ? "Putar video" : "Jeda video");
+    }
+    if (centerPlayBtn) {
+      centerPlayBtn.classList.toggle("is-hidden", !isPaused);
+    }
+  }
+
+  function syncVolumeState() {
+    const muted = mainVideo.muted || mainVideo.volume === 0;
+    if (muteBtn) {
+      muteBtn.textContent = muted ? "🔇" : "🔊";
+      muteBtn.setAttribute("aria-label", muted ? "Nyalakan suara" : "Bisukan suara");
+    }
+    if (volumeBar) {
+      volumeBar.value = String(mainVideo.muted ? 0 : mainVideo.volume);
+    }
+  }
+
+  function togglePlay() {
+    if (mainVideo.paused || mainVideo.ended) {
+      mainVideo.play().catch(() => {
+        syncPlayState();
+      });
+    } else {
+      mainVideo.pause();
+    }
+  }
+
+  mainVideo.addEventListener("play", () => {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
+    }
+    syncPlayState();
+  });
+
+  mainVideo.addEventListener("pause", syncPlayState);
+  mainVideo.addEventListener("ended", syncPlayState);
+  mainVideo.addEventListener("volumechange", syncVolumeState);
+
+  mainVideo.addEventListener("loadedmetadata", () => {
+    if (durationEl) {
+      durationEl.textContent = formatMediaTime(mainVideo.duration);
+    }
+    if (seekBar) {
+      seekBar.value = "0";
+    }
+    if (currentTimeEl) {
+      currentTimeEl.textContent = "00:00";
+    }
+  });
+
+  mainVideo.addEventListener("timeupdate", () => {
+    if (isSeeking || !Number.isFinite(mainVideo.duration) || mainVideo.duration <= 0) return;
+    if (currentTimeEl) {
+      currentTimeEl.textContent = formatMediaTime(mainVideo.currentTime);
+    }
+    if (seekBar) {
+      seekBar.value = String((mainVideo.currentTime / mainVideo.duration) * 100);
+    }
+  });
+
+  mainVideo.addEventListener("click", togglePlay);
+  if (centerPlayBtn) centerPlayBtn.addEventListener("click", togglePlay);
+  if (playBtn) playBtn.addEventListener("click", togglePlay);
+
+  if (seekBar) {
+    seekBar.addEventListener("input", () => {
+      isSeeking = true;
+      if (Number.isFinite(mainVideo.duration) && mainVideo.duration > 0) {
+        const previewTime = (parseFloat(seekBar.value) / 100) * mainVideo.duration;
+        if (currentTimeEl) currentTimeEl.textContent = formatMediaTime(previewTime);
+      }
+    });
+    seekBar.addEventListener("change", () => {
+      if (Number.isFinite(mainVideo.duration) && mainVideo.duration > 0) {
+        mainVideo.currentTime = (parseFloat(seekBar.value) / 100) * mainVideo.duration;
+      }
+      isSeeking = false;
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener("click", () => {
+      if (mainVideo.muted || mainVideo.volume === 0) {
+        mainVideo.muted = false;
+        if (mainVideo.volume === 0) mainVideo.volume = 0.8;
+      } else {
+        mainVideo.muted = true;
+      }
+    });
+  }
+
+  if (volumeBar) {
+    volumeBar.addEventListener("input", () => {
+      const val = parseFloat(volumeBar.value);
+      mainVideo.volume = val;
+      mainVideo.muted = val === 0;
+    });
+  }
+
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener("click", () => {
+      const fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        return;
+      }
+
+      const fsTarget = playerBox || cinemaScreen;
+      if (fsTarget && fsTarget.requestFullscreen) {
+        fsTarget.requestFullscreen().catch(() => {
+          if (mainVideo.webkitEnterFullscreen) mainVideo.webkitEnterFullscreen();
+        });
+      } else if (fsTarget && fsTarget.webkitRequestFullscreen) {
+        fsTarget.webkitRequestFullscreen();
+      } else if (mainVideo.webkitEnterFullscreen) {
+        mainVideo.webkitEnterFullscreen();
+      }
+    });
+  }
+
+  thumbCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const src = card.getAttribute("data-src");
+      if (!src) return;
+      if (card.classList.contains("is-active")) {
+        togglePlay();
+        return;
+      }
+
+      thumbCards.forEach((item) => item.classList.toggle("is-active", item === card));
+
+      const sourceEl = mainVideo.querySelector("source");
+      const targetSrc = `${src}#t=0.1`;
+
+      mainVideo.pause();
+      syncPlayState();
+
+      window.clearTimeout(switchTimerId);
+      if (cinemaScreen) cinemaScreen.classList.add("is-switching");
+
+      switchTimerId = window.setTimeout(() => {
+        if (sourceEl) {
+          sourceEl.setAttribute("src", targetSrc);
+        } else {
+          mainVideo.src = targetSrc;
+        }
+        mainVideo.load();
+
+        if (episodeEl) episodeEl.textContent = card.getAttribute("data-episode") || "";
+        if (titleEl) titleEl.textContent = card.getAttribute("data-title") || "";
+        if (captionEl) captionEl.textContent = card.getAttribute("data-caption") || "";
+
+        if (cinemaScreen) cinemaScreen.classList.remove("is-switching");
+
+        const stage = document.getElementById("cinema-stage");
+        if (stage && window.innerWidth <= 768) {
+          stage.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 210);
+    });
+  });
+
+  syncPlayState();
+  syncVolumeState();
+}
+
+/**
+ * Mengatur layar pembuka (splash screen) dan Dynamic Glassmorphism Music Player
  */
 function initSplashMusic() {
   const splash = document.getElementById("splash-overlay");
   const enterBtn = document.getElementById("enter-btn");
   const bgMusic = document.getElementById("bg-music");
-  const musicToggle = document.getElementById("music-toggle");
+  const legacyToggle = document.getElementById("music-toggle");
 
-  if (!bgMusic || !musicToggle) return;
+  if (!bgMusic || !legacyToggle) return;
+
+  // Bangun Dynamic Glassmorphism Music Player menggantikan tombol sederhana lama
+  const player = document.createElement("aside");
+  player.id = "music-player";
+  player.className = "music-player";
+  player.hidden = true;
+  player.setAttribute("role", "region");
+  player.setAttribute("aria-label", "Pemutar musik latar");
+  player.innerHTML = `
+    <div class="music-player-top">
+      <div class="music-disc-wrap" aria-hidden="true">
+        <img src="assets/foto-utama.jpg" alt="" class="music-disc">
+        <span class="music-disc-center"></span>
+      </div>
+      <div class="music-meta">
+        <p class="music-title">Our Song &bull; Windy</p>
+        <div class="music-status-row">
+          <span class="music-status-dot" aria-hidden="true"></span>
+          <span id="music-status-text" class="music-status-text">Musik Dijeda</span>
+        </div>
+      </div>
+      <div class="music-visualizer" aria-hidden="true">
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+      </div>
+      <button id="music-mini-play" type="button" class="music-mini-play" aria-label="Putar atau jeda musik">&#9654;</button>
+      <button id="music-min-btn" type="button" class="music-min-btn" aria-label="Perkecil pemutar musik">&#9662;</button>
+    </div>
+    <div class="music-player-body">
+      <div class="music-progress-row">
+        <span id="music-current" class="music-time">00:00</span>
+        <input id="music-seek" type="range" class="music-range music-seek" min="0" max="100" value="0" step="0.1" aria-label="Progres durasi lagu">
+        <span id="music-duration" class="music-time">00:00</span>
+      </div>
+      <div class="music-controls-row">
+        <button id="music-play-btn" type="button" class="music-play-btn" aria-label="Putar lagu">&#9654; Putar</button>
+        <div class="music-vol-group">
+          <button id="music-mute-btn" type="button" class="music-mute-btn" aria-label="Bisukan musik">🔊</button>
+          <input id="music-volume" type="range" class="music-range music-vol-slider" min="0" max="1" step="0.05" value="0.85" aria-label="Volume musik">
+        </div>
+      </div>
+    </div>
+  `;
+  legacyToggle.replaceWith(player);
+
+  const statusTextEl = document.getElementById("music-status-text");
+  const playBtn = document.getElementById("music-play-btn");
+  const miniPlayBtn = document.getElementById("music-mini-play");
+  const minBtn = document.getElementById("music-min-btn");
+  const seekBar = document.getElementById("music-seek");
+  const currentEl = document.getElementById("music-current");
+  const durationEl = document.getElementById("music-duration");
+  const muteBtn = document.getElementById("music-mute-btn");
+  const volumeBar = document.getElementById("music-volume");
+  const vizBars = Array.from(player.querySelectorAll(".viz-bar"));
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let isSeeking = false;
+  let vizRafId = 0;
+  let lastSavedTick = 0;
+
+  // Pulihkan preferensi volume & mode ringkas antarhalaman
+  const savedVol = parseFloat(sessionStorage.getItem("musicVolume") || "0.85");
+  bgMusic.volume = Number.isFinite(savedVol) ? Math.min(1, Math.max(0, savedVol)) : 0.85;
+  bgMusic.muted = sessionStorage.getItem("musicMuted") === "true";
+
+  function applyMinimized(minimized) {
+    player.classList.toggle("is-minimized", minimized);
+    minBtn.textContent = minimized ? "▴" : "▾";
+    minBtn.setAttribute("aria-label", minimized ? "Perbesar pemutar musik" : "Perkecil pemutar musik");
+    sessionStorage.setItem("musicMinimized", minimized ? "true" : "false");
+  }
+
+  applyMinimized(sessionStorage.getItem("musicMinimized") === "true");
+
+  function drawVisualizer() {
+    if (bgMusic.paused || reducedMotion) {
+      vizBars.forEach((bar) => {
+        bar.style.height = "4px";
+      });
+      vizRafId = 0;
+      return;
+    }
+
+    const t = bgMusic.currentTime * 5.2;
+    vizBars.forEach((bar, i) => {
+      const wave = Math.abs(Math.sin(t + i * 0.85) * 0.65 + Math.cos(t * 0.7 - i * 1.1) * 0.35);
+      const maxH = player.classList.contains("is-minimized") ? 14 : 20;
+      bar.style.height = `${Math.round(4 + wave * (maxH - 4))}px`;
+    });
+    vizRafId = window.requestAnimationFrame(drawVisualizer);
+  }
 
   function updateToggleUI(isPlaying) {
-    musicToggle.textContent = isPlaying ? "⏸️ Jeda Lagu" : "▶️ Putar Lagu";
-    musicToggle.classList.toggle("is-playing", isPlaying);
+    player.classList.toggle("is-playing", isPlaying);
+    statusTextEl.textContent = isPlaying ? "Sedang Diputar" : "Musik Dijeda";
+    playBtn.innerHTML = isPlaying ? "&#10074;&#10074; Jeda" : "&#9654; Putar";
+    playBtn.setAttribute("aria-label", isPlaying ? "Jeda lagu" : "Putar lagu");
+    miniPlayBtn.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+    miniPlayBtn.setAttribute("aria-label", isPlaying ? "Jeda lagu" : "Putar lagu");
+
+    if (isPlaying && !reducedMotion && !vizRafId) {
+      vizRafId = window.requestAnimationFrame(drawVisualizer);
+    } else if (!isPlaying) {
+      if (vizRafId) {
+        window.cancelAnimationFrame(vizRafId);
+        vizRafId = 0;
+      }
+      vizBars.forEach((bar) => {
+        bar.style.height = "4px";
+      });
+    }
+  }
+
+  function syncVolumeUI() {
+    const isMuted = bgMusic.muted || bgMusic.volume === 0;
+    muteBtn.textContent = isMuted ? "🔇" : "🔊";
+    muteBtn.setAttribute("aria-label", isMuted ? "Nyalakan suara musik" : "Bisukan musik");
+    volumeBar.value = String(bgMusic.muted ? 0 : bgMusic.volume);
+  }
+
+  function syncDurationAndProgress() {
+    if (Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+      durationEl.textContent = formatMediaTime(bgMusic.duration);
+      if (!isSeeking) {
+        currentEl.textContent = formatMediaTime(bgMusic.currentTime);
+        seekBar.value = String((bgMusic.currentTime / bgMusic.duration) * 100);
+      }
+    }
   }
 
   bgMusic.addEventListener("play", () => {
@@ -346,16 +853,85 @@ function initSplashMusic() {
     sessionStorage.setItem("musicPlaying", "false");
   });
 
+  bgMusic.addEventListener("volumechange", () => {
+    syncVolumeUI();
+    sessionStorage.setItem("musicVolume", String(bgMusic.volume));
+    sessionStorage.setItem("musicMuted", bgMusic.muted ? "true" : "false");
+  });
+
+  bgMusic.addEventListener("loadedmetadata", syncDurationAndProgress);
+  bgMusic.addEventListener("timeupdate", () => {
+    syncDurationAndProgress();
+    const now = Date.now();
+    if (now - lastSavedTick > 500 && !Number.isNaN(bgMusic.currentTime)) {
+      sessionStorage.setItem("musicTime", String(bgMusic.currentTime));
+      lastSavedTick = now;
+    }
+  });
+
   window.addEventListener("pagehide", () => {
     if (!Number.isNaN(bgMusic.currentTime)) {
       sessionStorage.setItem("musicTime", String(bgMusic.currentTime));
     }
   });
 
+  async function toggleMusicPlay() {
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+      } catch {
+        updateToggleUI(false);
+      }
+    } else {
+      bgMusic.pause();
+    }
+  }
+
+  playBtn.addEventListener("click", toggleMusicPlay);
+  miniPlayBtn.addEventListener("click", toggleMusicPlay);
+  minBtn.addEventListener("click", () => {
+    applyMinimized(!player.classList.contains("is-minimized"));
+  });
+
+  seekBar.addEventListener("input", () => {
+    isSeeking = true;
+    if (Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+      const previewSec = (parseFloat(seekBar.value) / 100) * bgMusic.duration;
+      currentEl.textContent = formatMediaTime(previewSec);
+    }
+  });
+
+  seekBar.addEventListener("change", () => {
+    if (Number.isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+      bgMusic.currentTime = (parseFloat(seekBar.value) / 100) * bgMusic.duration;
+      sessionStorage.setItem("musicTime", String(bgMusic.currentTime));
+    }
+    isSeeking = false;
+  });
+
+  muteBtn.addEventListener("click", () => {
+    if (bgMusic.muted || bgMusic.volume === 0) {
+      bgMusic.muted = false;
+      if (bgMusic.volume === 0) bgMusic.volume = 0.85;
+    } else {
+      bgMusic.muted = true;
+    }
+  });
+
+  volumeBar.addEventListener("input", () => {
+    const val = parseFloat(volumeBar.value);
+    bgMusic.volume = val;
+    bgMusic.muted = val === 0;
+  });
+
+  syncVolumeUI();
+  syncDurationAndProgress();
+
   const splashEntered = sessionStorage.getItem("splashEntered") === "true";
 
   if (splash && enterBtn && !splashEntered) {
     document.body.style.overflow = "hidden";
+    initOpeningEffects(splash);
 
     enterBtn.addEventListener("click", async () => {
       sessionStorage.setItem("splashEntered", "true");
@@ -365,31 +941,36 @@ function initSplashMusic() {
         updateToggleUI(false);
       }
 
+      document.body.classList.add("is-entering-site");
       splash.classList.add("is-hidden");
       document.body.style.overflow = "";
-      musicToggle.hidden = false;
+      player.hidden = false;
 
       window.setTimeout(() => {
         splash.remove();
-      }, 650);
+      }, 950);
     });
   } else {
     if (splash) {
       splash.remove();
     }
     document.body.style.overflow = "";
-    musicToggle.hidden = false;
+    player.hidden = false;
+
     const savedTime = parseFloat(sessionStorage.getItem("musicTime") || "0");
+    const restoreSavedPosition = () => {
+      if (savedTime > 0 && Number.isFinite(bgMusic.duration) && savedTime < bgMusic.duration) {
+        bgMusic.currentTime = savedTime;
+        syncDurationAndProgress();
+      }
+    };
+
     if (savedTime > 0) {
-      bgMusic.addEventListener(
-        "loadedmetadata",
-        () => {
-          if (savedTime < bgMusic.duration) {
-            bgMusic.currentTime = savedTime;
-          }
-        },
-        { once: true }
-      );
+      if (bgMusic.readyState >= 1) {
+        restoreSavedPosition();
+      } else {
+        bgMusic.addEventListener("loadedmetadata", restoreSavedPosition, { once: true });
+      }
     }
 
     if (sessionStorage.getItem("musicPlaying") === "true") {
@@ -400,16 +981,260 @@ function initSplashMusic() {
       updateToggleUI(false);
     }
   }
+}
 
-  musicToggle.addEventListener("click", async () => {
-    if (bgMusic.paused) {
-      try {
-        await bgMusic.play();
-      } catch {
-        updateToggleUI(false);
-      }
+/**
+ * Efek cinematic romantic untuk layar pembuka di index.html:
+ * partikel hati/cahaya/kelopak bunga, typing effect, cursor glow, dan klik interaktif
+ */
+function initOpeningEffects(splash) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ambiance = document.getElementById("splash-ambiance");
+  const typingEl = document.getElementById("splash-typing");
+  const cursorCaret = splash.querySelector(".typing-cursor");
+  const cursorGlow = document.getElementById("cursor-glow");
+
+  if (typingEl) {
+    const fullText = typingEl.getAttribute("data-text") || "";
+    if (reducedMotion) {
+      typingEl.textContent = fullText;
+      if (cursorCaret) cursorCaret.classList.add("is-done");
     } else {
-      bgMusic.pause();
+      let charIndex = 0;
+      const typeNext = () => {
+        if (!document.body.contains(splash)) return;
+        charIndex += 1;
+        typingEl.textContent = fullText.slice(0, charIndex);
+        if (charIndex < fullText.length) {
+          const delay = fullText[charIndex - 1] === "," ? 95 : 38;
+          window.setTimeout(typeNext, delay);
+        } else if (cursorCaret) {
+          cursorCaret.classList.add("is-done");
+        }
+      };
+      window.setTimeout(typeNext, 450);
     }
+  }
+
+  if (ambiance && !reducedMotion) {
+    const fragment = document.createDocumentFragment();
+    const isMobile = window.innerWidth <= 640;
+    const heartCount = isMobile ? 6 : 10;
+    const lightCount = isMobile ? 8 : 14;
+    const petalCount = isMobile ? 6 : 10;
+
+    for (let i = 0; i < heartCount; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "splash-particle splash-particle--heart";
+      heart.textContent = i % 2 === 0 ? "♥" : "♡";
+      heart.style.left = `${(i * 10.5 + 4) % 94}%`;
+      heart.style.fontSize = `${0.85 + (i % 4) * 0.28}rem`;
+      heart.style.animationDuration = `${11 + (i % 5) * 2.5}s`;
+      heart.style.animationDelay = `${-(i * 1.6)}s`;
+      fragment.appendChild(heart);
+    }
+
+    for (let i = 0; i < lightCount; i += 1) {
+      const light = document.createElement("span");
+      light.className = "splash-particle splash-particle--light";
+      const size = 6 + (i % 4) * 4;
+      light.style.width = `${size}px`;
+      light.style.height = `${size}px`;
+      light.style.left = `${(i * 7.7 + 3) % 96}%`;
+      light.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+      light.style.animationDelay = `${-(i * 1.3)}s`;
+      fragment.appendChild(light);
+    }
+
+    for (let i = 0; i < petalCount; i += 1) {
+      const petal = document.createElement("span");
+      petal.className = "splash-particle splash-particle--petal";
+      petal.style.left = `${(i * 9.8 + 6) % 95}%`;
+      petal.style.animationDuration = `${10 + (i % 5) * 2.4}s`;
+      petal.style.animationDelay = `${-(i * 1.8)}s`;
+      fragment.appendChild(petal);
+    }
+
+    ambiance.appendChild(fragment);
+  }
+
+  if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    let rafId = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    splash.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      cursorGlow.classList.add("is-active");
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          cursorGlow.style.transform = `translate3d(${pointerX - 140}px, ${pointerY - 140}px, 0)`;
+          rafId = 0;
+        });
+      }
+    });
+
+    splash.addEventListener("pointerleave", () => {
+      cursorGlow.classList.remove("is-active");
+    });
+  }
+
+  if (!reducedMotion) {
+    splash.addEventListener("pointerdown", (event) => {
+      spawnClickEffect(splash, event.clientX, event.clientY);
+    });
+  }
+}
+
+/**
+ * Menu hamburger responsif untuk layar HP
+ */
+function initMobileNav() {
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+  if (!toggle || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    toggle.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+  }
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (menu.classList.contains("is-open") && !menu.contains(event.target) && !toggle.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      setOpen(false);
+    }
+  });
+}
+
+/**
+ * Animasi transisi fade halus saat berpindah halaman
+ */
+function initPageTransitions() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("is-leaving-page");
+  });
+
+  if (reducedMotion) return;
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank" || link.hasAttribute("download")) return;
+
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname === window.location.pathname && targetUrl.hash) return;
+
+    event.preventDefault();
+
+    const bgMusic = document.getElementById("bg-music");
+    if (bgMusic && !Number.isNaN(bgMusic.currentTime)) {
+      sessionStorage.setItem("musicTime", String(bgMusic.currentTime));
+    }
+
+    document.body.classList.add("is-leaving-page");
+    window.setTimeout(() => {
+      window.location.href = targetUrl.href;
+    }, 240);
+  });
+}
+
+/**
+ * Efek scroll reveal lembut ketika elemen konten masuk ke layar
+ */
+function initScrollReveal() {
+  const targets = Array.from(
+    document.querySelectorAll(
+      ".page-header, .hero-card, .quote-card:not(.love-letter-card), .closing-card, .filter-bar, .gallery-item, .cinema-stage, .video-thumb-card, .favorite-section .section-header, .cinema-playlist-section .section-header, .page-nav-actions"
+    )
+  );
+  if (!targets.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  targets.forEach((el, index) => {
+    el.classList.add("reveal-on-scroll");
+    if (el.classList.contains("gallery-item") || el.classList.contains("video-thumb-card")) {
+      el.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+    }
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Memunculkan efek ripple cahaya dan percikan hati kecil saat klik/sentuh
+ */
+function spawnClickEffect(container, x, y) {
+  const ripple = document.createElement("span");
+  ripple.className = "click-ripple";
+  ripple.style.left = `${x}px`;
+  ripple.style.top = `${y}px`;
+  container.appendChild(ripple);
+  window.setTimeout(() => ripple.remove(), 750);
+
+  const offsets = [
+    [-26, -34],
+    [0, -44],
+    [28, -32],
+    [-18, -14],
+    [22, -16]
+  ];
+
+  offsets.forEach(([tx, ty], index) => {
+    const spark = document.createElement("span");
+    spark.className = "click-spark";
+    spark.textContent = index % 2 === 0 ? "♥" : "✦";
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    spark.style.setProperty("--tx", `${tx}px`);
+    spark.style.setProperty("--ty", `${ty}px`);
+    container.appendChild(spark);
+    window.setTimeout(() => spark.remove(), 900);
   });
 }

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
+  <meta name="theme-color" content="#681a3d">
   <title>Galeri Foto</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,104 +19,176 @@
 
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
-      <ul class="nav-links">
+      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <div class="nav-mobile-meta">
+        <span class="nav-current-pill">3/5 &bull; Foto</span>
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul id="nav-menu" class="nav-links">
         <li><a href="index.html">❤️</a></li>
         <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
-        <li><a href="halaman3.html" class="active">Foto</a></li>
+        <li><a href="halaman3.html" class="active" aria-current="page">Foto</a></li>
         <li><a href="halaman4.html">Video</a></li>
         <li><a href="halaman5.html">Penutup</a></li>
       </ul>
     </nav>
+    <div class="story-progress" aria-hidden="true">
+      <span class="story-progress-fill" style="width: 60%"></span>
+    </div>
   </header>
 
   <main class="container fade-in">
     <header class="page-header">
+      <span class="chapter-badge">Chapter 03 &bull; Galeri Foto</span>
       <h1 class="page-title">Galeri Foto Kenangan</h1>
       <p class="page-subtitle">Bisa diklik fotonya ya, Windyyy, atau pilih kategori momen di bawah.</p>
     </header>
 
     <div class="filter-bar" role="group" aria-label="Filter kategori foto">
       <button type="button" class="filter-btn is-active" data-filter="all">Semua (18)</button>
-      <button type="button" class="filter-btn" data-filter="photobooth">Photo Booth</button>
-      <button type="button" class="filter-btn" data-filter="kebun-raya">Kebun Raya Bogor</button>
-      <button type="button" class="filter-btn" data-filter="makan">Makan Bersama</button>
-      <button type="button" class="filter-btn" data-filter="favorit">Terfavorit</button>
+      <button type="button" class="filter-btn" data-filter="photobooth">Photo Booth (6)</button>
+      <button type="button" class="filter-btn" data-filter="kebun-raya">Kebun Raya Bogor (3)</button>
+      <button type="button" class="filter-btn" data-filter="makan">Makan Bersama (6)</button>
+      <button type="button" class="filter-btn" data-filter="favorit">Terfavorit (3)</button>
     </div>
+    <p id="gallery-status" class="gallery-status" aria-live="polite">Menampilkan semua 18 foto kenangan</p>
 
-    <section id="main-gallery" class="gallery-grid" aria-label="Daftar foto kenangan">
-      <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-1.jpg" alt="Foto Booth kenangan berdua membentuk hati">
+    <section id="main-gallery" class="gallery-masonry" aria-label="Daftar foto kenangan">
+      <button type="button" class="gallery-item gallery-item--polaroid" data-category="photobooth">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-1.jpg" width="1024" height="682" decoding="async"
+            alt="Foto Booth kenangan berdua membentuk hati">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth First Time</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-2.jpg" alt="Foto Booth potret berdua tersenyum hangat">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-2.jpg" width="682" height="1024" decoding="async"
+            alt="Foto Booth potret berdua tersenyum hangat">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth Blok-M</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-3.jpg" alt="Foto Booth momen seru di dalam lift">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-3.jpg" width="500" height="750" decoding="async"
+            alt="Foto Booth momen seru di dalam lift">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-4.jpg" alt="Foto Booth bertema pink yang manis">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-4.jpg" width="682" height="1024" loading="lazy" decoding="async"
+            alt="Foto Booth bertema pink yang manis">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth Couple AEON</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-5.jpg" alt="Foto Booth tatapan hangat berdua">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-5.jpg" width="682" height="1024" loading="lazy" decoding="async"
+            alt="Foto Booth tatapan hangat berdua">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth Blok-M</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="photobooth">
-        <img src="assets/foto-booth-6.jpg" alt="Foto Booth pose semangat berdua di dalam lift">
+        <span class="gallery-photo-frame">
+          <img src="assets/foto-booth-6.jpg" width="500" height="750" loading="lazy" decoding="async"
+            alt="Foto Booth pose semangat berdua di dalam lift">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="kebun-raya">
-        <img src="assets/kebun-raya-2.jpg" alt="Momen seru naik skuter listrik di Kebun Raya Bogor">
+        <span class="gallery-photo-frame">
+          <img src="assets/kebun-raya-2.jpg" width="769" height="1024" loading="lazy" decoding="async"
+            alt="Momen seru naik skuter listrik di Kebun Raya Bogor">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
+        <span class="gallery-caption">Kebun Raya Bogor</span>
+      </button>
+
+      <button type="button" class="gallery-item gallery-item--polaroid" data-category="kebun-raya">
+        <span class="gallery-photo-frame">
+          <img src="assets/kebun-raya-1.jpg" width="769" height="1024" loading="lazy" decoding="async"
+            alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Kebun Raya Bogor</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="kebun-raya">
-        <img src="assets/kebun-raya-1.jpg" alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue">
+        <span class="gallery-photo-frame">
+          <img src="assets/kebun-raya-3.jpg" width="769" height="1024" loading="lazy" decoding="async"
+            alt="Swafoto berdua memakai helm skuter di Kebun Raya Bogor">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Kebun Raya Bogor</span>
       </button>
 
-      <button type="button" class="gallery-item" data-category="kebun-raya">
-        <img src="assets/kebun-raya-3.jpg" alt="Swafoto berdua memakai helm skuter di Kebun Raya Bogor">
-        <span class="gallery-caption">Kebun Raya Bogor</span>
-      </button>
-
-      <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-1.jpg" alt="Momen makan bersama kue berdua">
+      <button type="button" class="gallery-item gallery-item--polaroid" data-category="makan">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-1.jpg" width="1024" height="576" loading="lazy" decoding="async"
+            alt="Momen makan bersama kue berdua">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan di Cafe Komun</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-2.jpg" alt="Momen makan bersama malam hari di area outdoor">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-2.jpg" width="1024" height="576" loading="lazy" decoding="async"
+            alt="Momen makan bersama malam hari di area outdoor">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan Wizzmie</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-3.jpg" alt="Swafoto berdua saat makan bersama di restoran">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-3.jpg" width="1024" height="769" loading="lazy" decoding="async"
+            alt="Swafoto berdua saat makan bersama di restoran">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan Sushi</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-4.jpg" alt="Momen hangat makan bersama di tempat makan">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-4.jpg" width="1024" height="576" loading="lazy" decoding="async"
+            alt="Momen hangat makan bersama di tempat makan">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan di Marakas Ramen</span>
       </button>
 
       <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-6.jpg" alt="Swafoto berdua saat makan malam bersama">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-6.jpg" width="1024" height="576" loading="lazy" decoding="async"
+            alt="Swafoto berdua saat makan malam bersama">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan Waroeng Steak</span>
       </button>
 
-      <button type="button" class="gallery-item" data-category="makan">
-        <img src="assets/makan-bersama-5.jpg" alt="Momen santai makan bersama di kafe">
+      <button type="button" class="gallery-item gallery-item--polaroid" data-category="makan">
+        <span class="gallery-photo-frame">
+          <img src="assets/makan-bersama-5.jpg" width="1024" height="769" loading="lazy" decoding="async"
+            alt="Momen santai makan bersama di kafe">
+          <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+        </span>
         <span class="gallery-caption">Makan untuk Terakhir Kalinya</span>
       </button>
     </section>
@@ -127,25 +199,38 @@
         <p class="section-subtitle">Tiga foto spesial yang selalu menjadi favoritku tersendiri.</p>
       </header>
 
-      <div class="gallery-grid" aria-label="Daftar foto terfavorit">
-        <button type="button" class="gallery-item" data-category="favorit">
-          <img src="assets/favorit-1.jpg" alt="Foto terfavorit pertama memegang buket bunga pink">
+      <div class="gallery-grid gallery-grid--favorites" aria-label="Daftar foto terfavorit">
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+          <span class="gallery-photo-frame">
+            <img src="assets/favorit-1.jpg" width="576" height="1024" loading="lazy" decoding="async"
+              alt="Foto terfavorit pertama memegang buket bunga pink">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
           <span class="gallery-caption">Foto Terfavorit</span>
         </button>
 
-        <button type="button" class="gallery-item" data-category="favorit">
-          <img src="assets/favorit-2.jpg" alt="Foto terfavorit kedua swafoto manis">
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+          <span class="gallery-photo-frame">
+            <img src="assets/favorit-2.jpg" width="576" height="1024" loading="lazy" decoding="async"
+              alt="Foto terfavorit kedua swafoto manis">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
           <span class="gallery-caption">Foto Terfavorit</span>
         </button>
 
-        <button type="button" class="gallery-item" data-category="favorit">
-          <img src="assets/favorit-3.jpg" alt="Foto terfavorit ketiga memeluk boneka pink">
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+          <span class="gallery-photo-frame">
+            <img src="assets/favorit-3.jpg" width="540" height="960" loading="lazy" decoding="async"
+              alt="Foto terfavorit ketiga memeluk boneka pink">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
           <span class="gallery-caption">Foto Terfavorit</span>
         </button>
       </div>
     </section>
 
-    <div class="actions-row">
+    <div class="actions-row page-nav-actions">
+      <a href="halaman2.html" class="btn btn-outline">&larr; Kembali ke Pesan &amp; Kesan</a>
       <a href="halaman4.html" class="btn">Lanjut ke Halaman Video, Windyyy &rarr;</a>
     </div>
   </main>
@@ -169,6 +254,7 @@
   </div>
 
   <footer class="site-footer">
+    <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
     <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
   </footer>
 

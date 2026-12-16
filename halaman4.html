@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
+  <meta name="theme-color" content="#681a3d">
   <title>Video</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,93 +19,196 @@
 
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand">Pesan Terakhir</a>
-      <ul class="nav-links">
+      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <div class="nav-mobile-meta">
+        <span class="nav-current-pill">4/5 &bull; Video</span>
+        <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <ul id="nav-menu" class="nav-links">
         <li><a href="index.html">❤️</a></li>
         <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
         <li><a href="halaman3.html">Foto</a></li>
-        <li><a href="halaman4.html" class="active">Video</a></li>
+        <li><a href="halaman4.html" class="active" aria-current="page">Video</a></li>
         <li><a href="halaman5.html">Penutup</a></li>
       </ul>
     </nav>
+    <div class="story-progress" aria-hidden="true">
+      <span class="story-progress-fill" style="width: 80%"></span>
+    </div>
   </header>
 
   <main class="container fade-in">
     <header class="page-header">
+      <span class="chapter-badge">Chapter 04 &bull; Video Kenangan</span>
       <h1 class="page-title">Video Kenangan</h1>
       <p class="page-subtitle">Putar klip singkat yang sudah aku buat yaaa, Windyyy, untuk mengenang kembali suasana yang
         terekam. Terima kasih ❤️.</p>
     </header>
 
-    <section class="video-grid" aria-label="Daftar video kenangan">
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan pertama">
-          <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Kebun Raya Bogor</strong>
-        </p>
-      </article>
+    <!-- Layar Utama Mini Documentary -->
+    <section id="cinema-stage" class="cinema-stage" aria-label="Pemutar video utama">
+      <div class="cinema-glow-backdrop" aria-hidden="true"></div>
 
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan kedua">
-          <source src="assets/video 2.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Kebun Raya Bogor</strong>
-        </p>
-      </article>
+      <article class="card cinema-card">
+        <header class="cinema-header">
+          <div class="cinema-badge-row">
+            <span id="cinema-episode" class="cinema-episode">Episode 01 / 06</span>
+            <span class="cinema-doc-tag">Mini Documentary</span>
+          </div>
+          <h2 id="cinema-title" class="cinema-title">Kebun Raya Bogor</h2>
+          <p id="cinema-caption" class="cinema-caption">Klip 1 dari 6 &bull; Kebun Raya Bogor</p>
+        </header>
 
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan ketiga">
-          <source src="assets/vidio 3.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Kebun Raya Bogor</strong>
-        </p>
-      </article>
+        <div id="cinema-player-box" class="cinema-player-box">
+          <div id="cinema-screen" class="cinema-screen">
+            <video id="main-video" playsinline preload="metadata" aria-label="Pemutar video utama kenangan">
+              <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+              Browser Anda belum mendukung pemutar video HTML5.
+            </video>
+            <button id="cinema-center-play" type="button" class="cinema-center-play"
+              aria-label="Putar video">&#9654;</button>
+          </div>
 
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan keempat">
-          <source src="assets/vidio 4.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Surya Kencana</strong>
-        </p>
-      </article>
+          <div class="cinema-controls" role="group" aria-label="Kontrol pemutaran video">
+            <button id="video-play-btn" type="button" class="cinema-ctrl-btn" aria-label="Putar video">&#9654; Putar</button>
 
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan kelima">
-          <source src="assets/vidio 5.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Photo Booth Ikan</strong>
-        </p>
-      </article>
+            <div class="cinema-seek-wrap">
+              <span id="video-current-time" class="cinema-time">00:00</span>
+              <input id="video-seek" type="range" class="cinema-range cinema-seek" min="0" max="100" value="0" step="0.1"
+                aria-label="Posisi durasi video">
+              <span id="video-duration" class="cinema-time">00:00</span>
+            </div>
 
-      <article class="card video-card">
-        <video controls playsinline preload="metadata" aria-label="Video kenangan keenam">
-          <source src="assets/vidio 6.mp4#t=0.1" type="video/mp4">
-          Browser Anda belum mendukung pemutar video HTML5.
-        </video>
-        <p class="video-caption">
-          <strong>Photo Booth Ikan</strong>
-        </p>
+            <div class="cinema-right-ctrls">
+              <button id="video-mute-btn" type="button" class="cinema-ctrl-btn cinema-ctrl-icon"
+                aria-label="Bisukan atau nyalakan suara">🔊</button>
+              <input id="video-volume" type="range" class="cinema-range cinema-volume" min="0" max="1" step="0.05"
+                value="1" aria-label="Atur volume video">
+              <button id="video-fullscreen-btn" type="button" class="cinema-ctrl-btn cinema-ctrl-icon"
+                aria-label="Layar penuh">⛶</button>
+            </div>
+          </div>
+        </div>
       </article>
-
     </section>
 
-    <div class="actions-row">
+    <!-- Daftar Thumbnail Interaktif -->
+    <section class="cinema-playlist-section" aria-labelledby="playlist-heading">
+      <header class="section-header">
+        <h2 id="playlist-heading" class="section-title">Daftar Klip Kenangan</h2>
+        <p class="section-subtitle">Pilih salah satu thumbnail untuk memutarnya di layar utama.</p>
+      </header>
+
+      <div class="video-playlist" role="list">
+        <button type="button" class="card video-thumb-card is-active" role="listitem"
+          data-src="assets/vidio 1.mp4" data-episode="Episode 01 / 06" data-title="Kebun Raya Bogor"
+          data-caption="Klip 1 dari 6 • Kebun Raya Bogor">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">01</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Kebun Raya Bogor</strong>
+            <span>Klip 1 dari 6</span>
+          </span>
+        </button>
+
+        <button type="button" class="card video-thumb-card" role="listitem"
+          data-src="assets/video 2.mp4" data-episode="Episode 02 / 06" data-title="Kebun Raya Bogor"
+          data-caption="Klip 2 dari 6 • Kebun Raya Bogor">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/video 2.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">02</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Kebun Raya Bogor</strong>
+            <span>Klip 2 dari 6</span>
+          </span>
+        </button>
+
+        <button type="button" class="card video-thumb-card" role="listitem"
+          data-src="assets/vidio 3.mp4" data-episode="Episode 03 / 06" data-title="Kebun Raya Bogor"
+          data-caption="Klip 3 dari 6 • Kebun Raya Bogor">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/vidio 3.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">03</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Kebun Raya Bogor</strong>
+            <span>Klip 3 dari 6</span>
+          </span>
+        </button>
+
+        <button type="button" class="card video-thumb-card" role="listitem"
+          data-src="assets/vidio 4.mp4" data-episode="Episode 04 / 06" data-title="Surya Kencana"
+          data-caption="Klip 4 dari 6 • Surya Kencana">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/vidio 4.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">04</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Surya Kencana</strong>
+            <span>Klip 4 dari 6</span>
+          </span>
+        </button>
+
+        <button type="button" class="card video-thumb-card" role="listitem"
+          data-src="assets/vidio 5.mp4" data-episode="Episode 05 / 06" data-title="Photo Booth Ikan"
+          data-caption="Klip 5 dari 6 • Photo Booth Ikan">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/vidio 5.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">05</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Photo Booth Ikan</strong>
+            <span>Klip 5 dari 6</span>
+          </span>
+        </button>
+
+        <button type="button" class="card video-thumb-card" role="listitem"
+          data-src="assets/vidio 6.mp4" data-episode="Episode 06 / 06" data-title="Photo Booth Ikan"
+          data-caption="Klip 6 dari 6 • Photo Booth Ikan">
+          <span class="video-thumb-media">
+            <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/vidio 6.mp4#t=0.1" type="video/mp4">
+            </video>
+            <span class="video-thumb-badge">06</span>
+            <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+          </span>
+          <span class="video-thumb-info">
+            <strong>Photo Booth Ikan</strong>
+            <span>Klip 6 dari 6</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <div class="actions-row page-nav-actions">
+      <a href="halaman3.html" class="btn btn-outline">&larr; Kembali ke Galeri Foto</a>
       <a href="halaman5.html" class="btn">Lanjut ke Halaman Penutup &rarr;</a>
     </div>
   </main>
 
   <footer class="site-footer">
+    <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
     <p>Dibuat dengan penuh ketulusan &bull; Pesan Terakhir untuk Windy</p>
   </footer>
 
