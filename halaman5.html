@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#681a3d">
   <title>Penutup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -41,33 +46,67 @@
   </header>
 
   <main class="container fade-in">
-    <section class="card closing-card">
-      <div class="closing-icon" aria-hidden="true">&hearts;</div>
+    <section class="final-surprise-stage" aria-label="Surat Penutup dan Kejutan Romantis">
+      <div id="final-surprise-ambiance" class="final-surprise-ambiance" aria-hidden="true"></div>
+      <div id="surprise-light-burst" class="surprise-light-burst" aria-hidden="true"></div>
 
-      <header class="page-header">
-        <span class="chapter-badge">Chapter 05 &bull; Penutup</span>
-        <h1 class="page-title">TERIMA KASIH</h1>
-      </header>
-
-      <p class="closing-message">
-        Semoga setiap kata, foto, dan video di website kecil ini bisa membawa senyuman dan
-        rasa hangat di harimu. Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial.
-      </p>
-
-      <p class="closing-message">
-        <strong>"Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah."</strong>
-      </p>
-
-      <p class="closing-message">
-        <strong>"Semoga kita bertemu di ketidaksengajaan berikutnya yaaa."</strong>
-      </p>
-
-      <p class="closing-signature">Dengan ini, aku tidak akan melupakanmu dan kembalilah jika kamu ingin kembali.</p>
-
-      <div class="actions-row page-nav-actions">
-        <a href="halaman4.html" class="btn btn-outline">&larr; Kembali ke Video</a>
-        <a href="index.html" class="btn">Kembali ke Halaman Utama &hearts;</a>
+      <!-- Amplop Digital Kejutan Terakhir -->
+      <div id="final-envelope" class="envelope-wrapper final-envelope-wrapper">
+        <span class="chapter-badge">Chapter 05 &bull; Final Surprise</span>
+        <button id="open-final-envelope" type="button" class="envelope-btn final-envelope-btn"
+          aria-label="Buka amplop surat terakhir untuk Windy Juliyanti">
+          <span class="envelope-back"></span>
+          <span class="envelope-letter-preview">
+            <span class="envelope-preview-script">Windy Juliyanti</span>
+            <span class="envelope-preview-lines"></span>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal" aria-hidden="true">♥</span>
+        </button>
+        <p class="envelope-recipient">A Final Letter For Windy Juliyanti</p>
+        <p class="envelope-cta">Sentuh amplop untuk membuka kejutan terakhir ♡</p>
       </div>
+
+      <!-- Kartu Surat & Pesan Penutup -->
+      <section id="final-letter-card" class="card closing-card final-letter-card is-locked" aria-live="polite">
+        <div class="closing-icon" aria-hidden="true">&hearts;</div>
+
+        <header class="page-header">
+          <span class="chapter-badge">Chapter 05 &bull; Penutup</span>
+          <p class="final-recipient-script">Windy Juliyanti</p>
+          <h1 class="page-title final-glow-title">TERIMA KASIH</h1>
+        </header>
+
+        <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
+
+        <div class="final-letter-body">
+          <p id="final-typing-message" class="closing-message final-handwriting-lead"
+            data-text="Semoga setiap kata, foto, dan video di website kecil ini bisa membawa senyuman dan rasa hangat di harimu. Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial.">
+            Semoga setiap kata, foto, dan video di website kecil ini bisa membawa senyuman dan
+            rasa hangat di harimu. Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial.
+          </p>
+
+          <p class="closing-message final-glow-quote final-reveal-step">
+            <strong>"Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah."</strong>
+          </p>
+
+          <p class="closing-message final-glow-quote final-reveal-step">
+            <strong>"Semoga kita bertemu di ketidaksengajaan berikutnya yaaa."</strong>
+          </p>
+
+          <p class="closing-signature final-signature-script final-reveal-step">Dengan ini, aku tidak akan melupakanmu dan kembalilah jika kamu ingin kembali.</p>
+        </div>
+
+        <div class="actions-row final-surprise-actions final-reveal-step">
+          <button id="replay-surprise-btn" type="button" class="btn btn-outline">Taburkan Kelopak Mawar Lagi 🌸</button>
+        </div>
+
+        <div class="actions-row page-nav-actions final-reveal-step">
+          <a href="halaman4.html" class="btn btn-outline">&larr; Kembali ke Video</a>
+          <a href="index.html" class="btn">Kembali ke Halaman Utama &hearts;</a>
+        </div>
+      </section>
     </section>
   </main>
 

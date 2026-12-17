@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initSplashMusic();
   initMobileNav();
   initPageTransitions();
+  initMemoryTimeline();
+  initFinalSurprise();
   initScrollReveal();
   initFloatingPetals();
   initQuotesPage();
@@ -1175,7 +1177,7 @@ function initPageTransitions() {
 function initScrollReveal() {
   const targets = Array.from(
     document.querySelectorAll(
-      ".page-header, .hero-card, .quote-card:not(.love-letter-card), .closing-card, .filter-bar, .gallery-item, .cinema-stage, .video-thumb-card, .favorite-section .section-header, .cinema-playlist-section .section-header, .page-nav-actions"
+      ".page-header, .hero-card, .quote-card:not(.love-letter-card), .closing-card:not(.final-letter-card), .filter-bar, .gallery-item, .cinema-stage, .video-thumb-card, .timeline-item, .favorite-section .section-header, .cinema-playlist-section .section-header, .page-nav-actions"
     )
   );
   if (!targets.length) return;
@@ -1205,6 +1207,289 @@ function initScrollReveal() {
   );
 
   targets.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Mengatur Our Memory Timeline (Tahap 7): indikator posisi scroll, garis timeline glowing, dan switcher foto
+ */
+function initMemoryTimeline() {
+  const section = document.getElementById("memory-timeline");
+  const container = document.getElementById("timeline-container");
+  const trackFill = document.getElementById("timeline-track-fill");
+  const activeLabelEl = document.getElementById("timeline-active-label");
+  const percentEl = document.getElementById("timeline-percent");
+  const indicatorFill = document.getElementById("timeline-indicator-fill");
+  const navDotsEl = document.getElementById("timeline-nav-dots");
+  const items = Array.from(document.querySelectorAll(".timeline-item"));
+
+  if (!section || !container || !items.length) return;
+
+  const navDotButtons = [];
+
+  if (navDotsEl) {
+    items.forEach((item, index) => {
+      const step = item.getAttribute("data-step") || String(index + 1).padStart(2, "0");
+      const label = item.getAttribute("data-label") || `Momen ${step}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "timeline-nav-dot";
+      btn.textContent = step;
+      btn.title = label;
+      btn.setAttribute("aria-label", `Lompat ke ${label}`);
+      btn.addEventListener("click", () => {
+        item.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      navDotsEl.appendChild(btn);
+      navDotButtons.push(btn);
+    });
+  }
+
+  // Thumbnail switcher interaktif di dalam kartu timeline
+  items.forEach((item) => {
+    const mainImg = item.querySelector(".timeline-media img");
+    const thumbBtns = Array.from(item.querySelectorAll(".timeline-thumb-btn"));
+    const bodyEl = item.querySelector(".timeline-body");
+    if (!mainImg || !thumbBtns.length) return;
+
+    let subEl = item.querySelector(".timeline-subcaption");
+    if (!subEl && bodyEl) {
+      subEl = document.createElement("p");
+      subEl.className = "timeline-subcaption";
+      subEl.textContent = thumbBtns[0].getAttribute("data-subcaption") || "";
+      bodyEl.appendChild(subEl);
+    }
+
+    let switchTimer = 0;
+
+    function selectThumb(btn) {
+      const src = btn.getAttribute("data-src");
+      const alt = btn.getAttribute("data-alt") || "";
+      const subcaption = btn.getAttribute("data-subcaption") || "";
+      if (!src) return;
+
+      thumbBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      window.clearTimeout(switchTimer);
+      mainImg.classList.add("is-switching");
+      switchTimer = window.setTimeout(() => {
+        mainImg.src = src;
+        mainImg.alt = alt;
+        if (subEl) subEl.textContent = subcaption;
+        mainImg.classList.remove("is-switching");
+      }, 150);
+    }
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener("click", () => selectThumb(btn));
+    });
+
+    mainImg.style.cursor = "pointer";
+    mainImg.addEventListener("click", () => {
+      const currentIdx = thumbBtns.findIndex((b) => b.classList.contains("is-active"));
+      const nextBtn = thumbBtns[(currentIdx + 1) % thumbBtns.length];
+      if (nextBtn) selectThumb(nextBtn);
+    });
+  });
+
+  let rafPending = false;
+
+  function updateTimelineProgress() {
+    rafPending = false;
+    const viewportMid = window.innerHeight * 0.48;
+    const rect = container.getBoundingClientRect();
+
+    const rawProgress = (viewportMid - rect.top) / Math.max(rect.height, 1);
+    const clamped = Math.max(0, Math.min(1, rawProgress));
+    const pct = Math.round(clamped * 100);
+
+    if (trackFill) {
+      trackFill.style.height = `${pct}%`;
+    }
+
+    let activeIndex = 0;
+    let bestDistance = Infinity;
+    items.forEach((item, index) => {
+      const itemRect = item.getBoundingClientRect();
+      const itemCenter = itemRect.top + itemRect.height * 0.35;
+      const dist = Math.abs(itemCenter - viewportMid);
+      if (dist < bestDistance) {
+        bestDistance = dist;
+        activeIndex = index;
+      }
+    });
+
+    items.forEach((item, index) => {
+      item.classList.toggle("is-active", index === activeIndex);
+    });
+
+    navDotButtons.forEach((btn, index) => {
+      btn.classList.toggle("is-active", index === activeIndex);
+    });
+
+    const activeItem = items[activeIndex];
+    const step = activeItem.getAttribute("data-step") || String(activeIndex + 1).padStart(2, "0");
+    const label = activeItem.getAttribute("data-label") || "";
+    const stepPct = Math.round(((activeIndex + 1) / items.length) * 100);
+
+    if (activeLabelEl) {
+      activeLabelEl.textContent = `Momen ${step} / ${String(items.length).padStart(2, "0")} • ${label}`;
+    }
+    if (percentEl) {
+      percentEl.textContent = `${stepPct}%`;
+    }
+    if (indicatorFill) {
+      indicatorFill.style.width = `${stepPct}%`;
+    }
+  }
+
+  function requestProgressUpdate() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateTimelineProgress);
+  }
+
+  window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+  window.addEventListener("resize", requestProgressUpdate, { passive: true });
+  updateTimelineProgress();
+}
+
+/**
+ * Mengatur Surprise & Final Love Letter (Tahap 8) di halaman5.html
+ */
+function initFinalSurprise() {
+  const envelopeEl = document.getElementById("final-envelope");
+  const openBtn = document.getElementById("open-final-envelope");
+  const finalCard = document.getElementById("final-letter-card");
+  const typingEl = document.getElementById("final-typing-message");
+  const ambianceEl = document.getElementById("final-surprise-ambiance");
+  const lightBurstEl = document.getElementById("surprise-light-burst");
+  const replayBtn = document.getElementById("replay-surprise-btn");
+
+  if (!envelopeEl || !openBtn || !finalCard) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fullLeadText = typingEl ? typingEl.getAttribute("data-text") || typingEl.textContent.trim() : "";
+  const revealSteps = Array.from(finalCard.querySelectorAll(".final-reveal-step"));
+  let ambientStarted = false;
+
+  function triggerRoseShower(petalCount = 18) {
+    if (!ambianceEl || reducedMotion) return;
+
+    if (lightBurstEl) {
+      lightBurstEl.classList.remove("is-active");
+      void lightBurstEl.offsetWidth;
+      lightBurstEl.classList.add("is-active");
+    }
+
+    const fragment = document.createDocumentFragment();
+    const isMobile = window.innerWidth <= 640;
+    const total = isMobile ? Math.min(petalCount, 12) : petalCount;
+
+    for (let i = 0; i < total; i += 1) {
+      const petal = document.createElement("span");
+      petal.className = "rose-petal";
+      petal.style.left = `${(i * (94 / total) + Math.random() * 6) % 96}%`;
+      const dur = 5.5 + (i % 4) * 1.25;
+      petal.style.animationDuration = `${dur}s`;
+      petal.style.animationDelay = `${(i % 6) * 0.28}s`;
+      petal.style.setProperty("--sway", `${(i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)}px`);
+      petal.style.setProperty("--spin", `${(i % 2 === 0 ? 1 : -1) * (220 + (i % 3) * 65)}deg`);
+      fragment.appendChild(petal);
+      window.setTimeout(() => petal.remove(), (dur + 2) * 1000);
+    }
+
+    if (!ambientStarted) {
+      ambientStarted = true;
+      const heartCount = isMobile ? 6 : 10;
+      const lightCount = isMobile ? 6 : 10;
+
+      for (let i = 0; i < heartCount; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "final-float-heart";
+        heart.textContent = i % 2 === 0 ? "♥" : "♡";
+        heart.style.left = `${(i * 10.4 + 4) % 94}%`;
+        heart.style.fontSize = `${0.9 + (i % 3) * 0.3}rem`;
+        heart.style.animationDuration = `${10 + (i % 4) * 2.5}s`;
+        heart.style.animationDelay = `${-(i * 1.5)}s`;
+        fragment.appendChild(heart);
+      }
+
+      for (let i = 0; i < lightCount; i += 1) {
+        const light = document.createElement("span");
+        light.className = "final-spark-light";
+        const size = 6 + (i % 4) * 4;
+        light.style.width = `${size}px`;
+        light.style.height = `${size}px`;
+        light.style.left = `${(i * 9.5 + 6) % 95}%`;
+        light.style.animationDuration = `${9 + (i % 5) * 2.2}s`;
+        light.style.animationDelay = `${-(i * 1.4)}s`;
+        fragment.appendChild(light);
+      }
+    }
+
+    ambianceEl.appendChild(fragment);
+  }
+
+  function revealFinalLetter() {
+    if (reducedMotion) {
+      if (typingEl) typingEl.textContent = fullLeadText;
+      revealSteps.forEach((step) => step.classList.add("is-shown"));
+      return;
+    }
+
+    if (typingEl && fullLeadText) {
+      typingEl.textContent = "";
+      let idx = 0;
+      const typeNext = () => {
+        idx += 1;
+        typingEl.textContent = fullLeadText.slice(0, idx);
+        if (idx < fullLeadText.length) {
+          const delay = fullLeadText[idx - 1] === "." || fullLeadText[idx - 1] === "," ? 75 : 24;
+          window.setTimeout(typeNext, delay);
+        }
+      };
+      window.setTimeout(typeNext, 260);
+    }
+
+    const baseDelay = 1200;
+    revealSteps.forEach((step, index) => {
+      window.setTimeout(() => {
+        step.classList.add("is-shown");
+      }, baseDelay + index * 320);
+    });
+  }
+
+  let opening = false;
+  openBtn.addEventListener("click", () => {
+    if (opening) return;
+    opening = true;
+
+    triggerRoseShower(20);
+
+    if (reducedMotion) {
+      envelopeEl.remove();
+      finalCard.classList.remove("is-locked");
+      revealFinalLetter();
+      return;
+    }
+
+    envelopeEl.classList.add("is-opening");
+    window.setTimeout(() => {
+      envelopeEl.classList.add("is-fading-out");
+    }, 640);
+
+    window.setTimeout(() => {
+      envelopeEl.remove();
+      finalCard.classList.remove("is-locked");
+      finalCard.classList.add("is-entering");
+      revealFinalLetter();
+    }, 1050);
+  });
+
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      triggerRoseShower(22);
+    });
+  }
 }
 
 /**

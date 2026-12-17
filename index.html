@@ -94,12 +94,254 @@
       </p>
 
       <div class="hero-photo-wrap">
-        <img src="assets/foto-utama.jpg" alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink"
-          class="hero-photo">
+        <img src="assets/foto-utama.jpg" decoding="async"
+          alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink" class="hero-photo">
       </div>
 
       <div class="actions-row page-nav-actions">
+        <a href="#memory-timeline" class="btn btn-outline">Jelajahi Memory Timeline &darr;</a>
         <a href="halaman2.html" class="btn">Di sini untuk lanjut ya, Cantik &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Our Memory Timeline (Tahap 7) -->
+    <section id="memory-timeline" class="timeline-section" aria-labelledby="timeline-heading">
+      <header class="page-header">
+        <span class="chapter-badge">Our Memory Timeline</span>
+        <h2 id="timeline-heading" class="page-title">Jejak Kenangan Kita</h2>
+        <p class="page-subtitle">Rangkaian momen yang tersimpan rapi—dari foto pertama hingga kenangan paling berkesan.</p>
+      </header>
+      <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
+
+      <!-- Indikator Posisi Timeline saat Scroll -->
+      <div id="timeline-indicator" class="timeline-indicator" aria-live="polite">
+        <div class="timeline-indicator-top">
+          <span id="timeline-active-label" class="timeline-active-label">Momen 01 / 07 &bull; Photo Booth First Time</span>
+          <span id="timeline-percent" class="timeline-percent">14%</span>
+        </div>
+        <div class="timeline-indicator-bar" aria-hidden="true">
+          <span id="timeline-indicator-fill" class="timeline-indicator-fill" style="width: 14%"></span>
+        </div>
+        <div id="timeline-nav-dots" class="timeline-nav-dots" aria-label="Lompat ke momen timeline"></div>
+      </div>
+
+      <div id="timeline-container" class="timeline-container">
+        <div class="timeline-track" aria-hidden="true">
+          <span id="timeline-track-fill" class="timeline-track-fill"></span>
+        </div>
+
+        <!-- Momen 1 -->
+        <article class="timeline-item" data-step="01" data-label="Photo Booth First Time">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/foto-booth-1.jpg" width="1024" height="682" loading="lazy" decoding="async"
+                alt="Foto Booth kenangan berdua membentuk hati">
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 01</span>
+              </div>
+              <h3 class="timeline-title">Photo Booth First Time</h3>
+              <p class="timeline-desc">Foto booth pertama bersama dengan pose berdua membentuk hati.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 2 -->
+        <article class="timeline-item" data-step="02" data-label="Photo Booth Blok-M">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/foto-booth-2.jpg" width="682" height="1024" loading="lazy" decoding="async"
+                alt="Foto Booth potret berdua tersenyum hangat">
+            </div>
+            <div class="timeline-thumbs" aria-label="Pilih foto Blok-M">
+              <button type="button" class="timeline-thumb-btn is-active" data-src="assets/foto-booth-2.jpg"
+                data-alt="Foto Booth potret berdua tersenyum hangat" data-subcaption="Photo Booth Blok-M (1)">
+                <img src="assets/foto-booth-2.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/foto-booth-5.jpg"
+                data-alt="Foto Booth tatapan hangat berdua" data-subcaption="Photo Booth Blok-M (2)">
+                <img src="assets/foto-booth-5.jpg" alt="" loading="lazy">
+              </button>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 02</span>
+                <span class="timeline-location">📍 Blok-M</span>
+              </div>
+              <h3 class="timeline-title">Photo Booth Blok-M</h3>
+              <p class="timeline-desc">Potret berdua dengan senyuman dan tatapan hangat di Blok-M.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 3 -->
+        <article class="timeline-item" data-step="03" data-label="Photo Booth Summarecon Bekasi">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/foto-booth-3.jpg" width="500" height="750" loading="lazy" decoding="async"
+                alt="Foto Booth momen seru di dalam lift">
+            </div>
+            <div class="timeline-thumbs" aria-label="Pilih foto Summarecon Bekasi">
+              <button type="button" class="timeline-thumb-btn is-active" data-src="assets/foto-booth-3.jpg"
+                data-alt="Foto Booth momen seru di dalam lift" data-subcaption="Photo Booth Summarecon Bekasi (1)">
+                <img src="assets/foto-booth-3.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/foto-booth-6.jpg"
+                data-alt="Foto Booth pose semangat berdua di dalam lift" data-subcaption="Photo Booth Summarecon Bekasi (2)">
+                <img src="assets/foto-booth-6.jpg" alt="" loading="lazy">
+              </button>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 03</span>
+                <span class="timeline-location">📍 Summarecon Bekasi</span>
+              </div>
+              <h3 class="timeline-title">Photo Booth Summarecon Bekasi</h3>
+              <p class="timeline-desc">Momen seru dan pose penuh semangat berdua di dalam photo booth bertema lift.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 4 -->
+        <article class="timeline-item" data-step="04" data-label="Photo Booth Couple AEON">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/foto-booth-4.jpg" width="682" height="1024" loading="lazy" decoding="async"
+                alt="Foto Booth bertema pink yang manis">
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 04</span>
+                <span class="timeline-location">📍 AEON</span>
+              </div>
+              <h3 class="timeline-title">Photo Booth Couple AEON</h3>
+              <p class="timeline-desc">Momen manis di photo booth bernuansa pink yang ceria bersama.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 5 -->
+        <article class="timeline-item" data-step="05" data-label="Kebun Raya Bogor">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/kebun-raya-1.jpg" width="769" height="1024" loading="lazy" decoding="async"
+                alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue">
+            </div>
+            <div class="timeline-thumbs" aria-label="Pilih foto Kebun Raya Bogor">
+              <button type="button" class="timeline-thumb-btn is-active" data-src="assets/kebun-raya-1.jpg"
+                data-alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue"
+                data-subcaption="Kebun Raya Bogor — Buket bunga &amp; kue">
+                <img src="assets/kebun-raya-1.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/kebun-raya-2.jpg"
+                data-alt="Momen seru naik skuter listrik di Kebun Raya Bogor"
+                data-subcaption="Kebun Raya Bogor — Skuter listrik">
+                <img src="assets/kebun-raya-2.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/kebun-raya-3.jpg"
+                data-alt="Swafoto berdua memakai helm skuter di Kebun Raya Bogor"
+                data-subcaption="Kebun Raya Bogor — Swafoto berdua">
+                <img src="assets/kebun-raya-3.jpg" alt="" loading="lazy">
+              </button>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 05</span>
+                <span class="timeline-location">📍 Kebun Raya Bogor</span>
+              </div>
+              <h3 class="timeline-title">Kebun Raya Bogor</h3>
+              <p class="timeline-desc">Momen hangat dengan buket bunga pink dan kue, dilanjutkan berkeliling naik skuter listrik berdua.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 6 -->
+        <article class="timeline-item" data-step="06" data-label="Makan Bersama">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/makan-bersama-1.jpg" width="1024" height="576" loading="lazy" decoding="async"
+                alt="Momen makan bersama kue berdua">
+            </div>
+            <div class="timeline-thumbs" aria-label="Pilih foto Makan Bersama">
+              <button type="button" class="timeline-thumb-btn is-active" data-src="assets/makan-bersama-1.jpg"
+                data-alt="Momen makan bersama kue berdua" data-subcaption="Makan di Cafe Komun">
+                <img src="assets/makan-bersama-1.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/makan-bersama-2.jpg"
+                data-alt="Momen makan bersama malam hari di area outdoor" data-subcaption="Makan Wizzmie">
+                <img src="assets/makan-bersama-2.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/makan-bersama-3.jpg"
+                data-alt="Swafoto berdua saat makan bersama di restoran" data-subcaption="Makan Sushi">
+                <img src="assets/makan-bersama-3.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/makan-bersama-4.jpg"
+                data-alt="Momen hangat makan bersama di tempat makan" data-subcaption="Makan di Marakas Ramen">
+                <img src="assets/makan-bersama-4.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/makan-bersama-6.jpg"
+                data-alt="Swafoto berdua saat makan malam bersama" data-subcaption="Makan Waroeng Steak">
+                <img src="assets/makan-bersama-6.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/makan-bersama-5.jpg"
+                data-alt="Momen santai makan bersama di kafe" data-subcaption="Makan untuk Terakhir Kalinya">
+                <img src="assets/makan-bersama-5.jpg" alt="" loading="lazy">
+              </button>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 06</span>
+                <span class="timeline-location">📍 Cafe Komun &bull; Wizzmie &bull; Marakas Ramen &bull; Waroeng Steak</span>
+              </div>
+              <h3 class="timeline-title">Makan Bersama</h3>
+              <p class="timeline-desc">Kebersamaan saat makan di Cafe Komun, Wizzmie, makan sushi, Marakas Ramen, Waroeng Steak, hingga makan untuk terakhir kalinya.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Momen 7 -->
+        <article class="timeline-item" data-step="07" data-label="Foto Terfavorit Akuuu">
+          <span class="timeline-node" aria-hidden="true">♥</span>
+          <div class="card timeline-card">
+            <div class="timeline-media">
+              <img src="assets/favorit-1.jpg" width="576" height="1024" loading="lazy" decoding="async"
+                alt="Foto terfavorit pertama memegang buket bunga pink">
+            </div>
+            <div class="timeline-thumbs" aria-label="Pilih foto Terfavorit">
+              <button type="button" class="timeline-thumb-btn is-active" data-src="assets/favorit-1.jpg"
+                data-alt="Foto terfavorit pertama memegang buket bunga pink" data-subcaption="Foto Terfavorit #1">
+                <img src="assets/favorit-1.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/favorit-2.jpg"
+                data-alt="Foto terfavorit kedua swafoto manis" data-subcaption="Foto Terfavorit #2">
+                <img src="assets/favorit-2.jpg" alt="" loading="lazy">
+              </button>
+              <button type="button" class="timeline-thumb-btn" data-src="assets/favorit-3.jpg"
+                data-alt="Foto terfavorit ketiga memeluk boneka pink" data-subcaption="Foto Terfavorit #3">
+                <img src="assets/favorit-3.jpg" alt="" loading="lazy">
+              </button>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="timeline-step-badge">Momen 07</span>
+              </div>
+              <h3 class="timeline-title">Foto Terfavorit Akuuu</h3>
+              <p class="timeline-desc">Tiga foto spesial yang selalu menjadi favoritku tersendiri.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="actions-row page-nav-actions">
+        <a href="halaman3.html" class="btn btn-outline">Buka Galeri Foto Lengkap</a>
+        <a href="halaman2.html" class="btn">Baca Pesan &amp; Kesan &rarr;</a>
       </div>
     </section>
   </main>
