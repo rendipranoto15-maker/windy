@@ -43,8 +43,8 @@
     </div>
   </div>
 
-  <!-- Audio Latar (Tidak terputus saat scrolling) -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Audio Latar (Tidak langsung mengunduh 7.5 MB sebelum diklik) -->
+  <audio id="bg-music" loop preload="none">
     <source src="assets/lagu.mp3" type="audio/mpeg">
   </audio>
 
@@ -101,7 +101,7 @@
         </p>
 
         <div class="hero-photo-wrap">
-          <img src="assets/foto-utama.jpg" decoding="async"
+          <img src="assets/foto-utama.jpg" width="1024" height="571" decoding="async"
             alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink" class="hero-photo">
         </div>
 
@@ -477,13 +477,15 @@
 
           <div id="cinema-player-box" class="cinema-player-box">
             <div id="cinema-screen" class="cinema-screen">
-              <video id="main-video" playsinline preload="metadata" aria-label="Pemutar video utama kenangan">
-                <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+              <video id="main-video" src="assets/vidio%201.mp4" poster="assets/kebun-raya-1.jpg"
+                playsinline preload="none" controls controlsList="nodownload"
+                aria-label="Pemutar video utama kenangan">
                 Browser Anda belum mendukung pemutar video HTML5.
               </video>
               <button id="cinema-center-play" type="button" class="cinema-center-play"
                 aria-label="Putar video">&#9654;</button>
             </div>
+            <p id="cinema-video-status" class="cinema-video-status" hidden aria-live="polite"></p>
 
             <div class="cinema-controls" role="group" aria-label="Kontrol pemutaran video">
               <button id="video-play-btn" type="button" class="cinema-ctrl-btn" aria-label="Putar video">&#9654; Putar</button>
@@ -519,12 +521,11 @@
 
         <div class="video-playlist" role="list">
           <button type="button" class="card video-thumb-card is-active" role="listitem"
-            data-src="assets/vidio 1.mp4" data-episode="Episode 01 / 06" data-title="Kebun Raya Bogor"
-            data-caption="Klip 1 dari 6 • Kebun Raya Bogor">
+            data-src="assets/vidio 1.mp4" data-poster="assets/kebun-raya-1.jpg" data-episode="Episode 01 / 06"
+            data-title="Kebun Raya Bogor" data-caption="Klip 1 dari 6 • Kebun Raya Bogor">
             <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
-              </video>
+              <img class="thumb-video" src="assets/kebun-raya-1.jpg" width="769" height="1024" loading="lazy"
+                decoding="async" alt="" aria-hidden="true">
               <span class="video-thumb-badge">01</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -535,12 +536,11 @@
           </button>
 
           <button type="button" class="card video-thumb-card" role="listitem"
-            data-src="assets/video 2.mp4" data-episode="Episode 02 / 06" data-title="Kebun Raya Bogor"
-            data-caption="Klip 2 dari 6 • Kebun Raya Bogor">
+            data-src="assets/video 2.mp4" data-poster="assets/kebun-raya-2.jpg" data-episode="Episode 02 / 06"
+            data-title="Kebun Raya Bogor" data-caption="Klip 2 dari 6 • Kebun Raya Bogor">
             <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/video 2.mp4#t=0.1" type="video/mp4">
-              </video>
+              <img class="thumb-video" src="assets/kebun-raya-2.jpg" width="769" height="1024" loading="lazy"
+                decoding="async" alt="" aria-hidden="true">
               <span class="video-thumb-badge">02</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -551,12 +551,11 @@
           </button>
 
           <button type="button" class="card video-thumb-card" role="listitem"
-            data-src="assets/vidio 3.mp4" data-episode="Episode 03 / 06" data-title="Kebun Raya Bogor"
-            data-caption="Klip 3 dari 6 • Kebun Raya Bogor">
+            data-src="assets/vidio 3.mp4" data-poster="assets/kebun-raya-3.jpg" data-episode="Episode 03 / 06"
+            data-title="Kebun Raya Bogor" data-caption="Klip 3 dari 6 • Kebun Raya Bogor">
             <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/vidio 3.mp4#t=0.1" type="video/mp4">
-              </video>
+              <img class="thumb-video" src="assets/kebun-raya-3.jpg" width="769" height="1024" loading="lazy"
+                decoding="async" alt="" aria-hidden="true">
               <span class="video-thumb-badge">03</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -569,10 +568,8 @@
           <button type="button" class="card video-thumb-card" role="listitem"
             data-src="assets/vidio 4.mp4" data-episode="Episode 04 / 06" data-title="Surya Kencana"
             data-caption="Klip 4 dari 6 • Surya Kencana">
-            <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/vidio 4.mp4#t=0.1" type="video/mp4">
-              </video>
+            <span class="video-thumb-media video-thumb-media--poster">
+              <span class="video-thumb-placeholder" aria-hidden="true">Surya Kencana</span>
               <span class="video-thumb-badge">04</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -583,12 +580,11 @@
           </button>
 
           <button type="button" class="card video-thumb-card" role="listitem"
-            data-src="assets/vidio 5.mp4" data-episode="Episode 05 / 06" data-title="Photo Booth Ikan"
-            data-caption="Klip 5 dari 6 • Photo Booth Ikan">
+            data-src="assets/vidio 5.mp4" data-poster="assets/foto-booth-5.jpg" data-episode="Episode 05 / 06"
+            data-title="Photo Booth Ikan" data-caption="Klip 5 dari 6 • Photo Booth Ikan">
             <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/vidio 5.mp4#t=0.1" type="video/mp4">
-              </video>
+              <img class="thumb-video" src="assets/foto-booth-5.jpg" width="682" height="1024" loading="lazy"
+                decoding="async" alt="" aria-hidden="true">
               <span class="video-thumb-badge">05</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -599,12 +595,11 @@
           </button>
 
           <button type="button" class="card video-thumb-card" role="listitem"
-            data-src="assets/vidio 6.mp4" data-episode="Episode 06 / 06" data-title="Photo Booth Ikan"
-            data-caption="Klip 6 dari 6 • Photo Booth Ikan">
+            data-src="assets/vidio 6.mp4" data-poster="assets/foto-booth-6.jpg" data-episode="Episode 06 / 06"
+            data-title="Photo Booth Ikan" data-caption="Klip 6 dari 6 • Photo Booth Ikan">
             <span class="video-thumb-media">
-              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
-                <source src="assets/vidio 6.mp4#t=0.1" type="video/mp4">
-              </video>
+              <img class="thumb-video" src="assets/foto-booth-6.jpg" width="500" height="750" loading="lazy"
+                decoding="async" alt="" aria-hidden="true">
               <span class="video-thumb-badge">06</span>
               <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
             </span>
@@ -880,7 +875,7 @@
 
         <!-- Amplop Digital Kejutan Terakhir -->
         <div id="final-envelope" class="envelope-wrapper final-envelope-wrapper">
-          <span class="chapter-badge">Chapter 07 &bull; Final Surprise</span>
+          <span class="chapter-badge">Chapter 07 &bull; Final Surprise &amp; Love Letter</span>
           <button id="open-final-envelope" type="button" class="envelope-btn final-envelope-btn"
             aria-label="Buka amplop surat terakhir untuk Windy Juliyanti">
             <span class="envelope-back"></span>
@@ -901,7 +896,6 @@
           <div class="closing-icon" aria-hidden="true">&hearts;</div>
 
           <header class="page-header">
-            <span class="chapter-badge">Chapter 07 &bull; Final Love Letter</span>
             <p class="final-recipient-script">Windy Juliyanti</p>
             <h2 class="page-title final-glow-title">TERIMA KASIH</h2>
           </header>

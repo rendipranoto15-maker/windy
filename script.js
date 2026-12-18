@@ -29,16 +29,16 @@ function initFloatingPetals() {
   container.setAttribute("aria-hidden", "true");
 
   const symbols = ["♥", "♡", "✿"];
-  const count = 12;
+  const count = window.innerWidth <= 640 ? 4 : 6;
 
   for (let i = 0; i < count; i += 1) {
     const el = document.createElement("span");
     el.className = "petal";
     el.textContent = symbols[i % symbols.length];
-    el.style.left = `${(i * 8.3 + (i % 3) * 2) % 96}%`;
-    el.style.fontSize = `${0.85 + (i % 4) * 0.25}rem`;
-    el.style.animationDuration = `${12 + (i % 5) * 3}s`;
-    el.style.animationDelay = `${-(i * 1.9)}s`;
+    el.style.left = `${(i * 15.5 + 6) % 94}%`;
+    el.style.fontSize = `${0.85 + (i % 3) * 0.22}rem`;
+    el.style.animationDuration = `${13 + (i % 4) * 3}s`;
+    el.style.animationDelay = `${-(i * 2.2)}s`;
     container.appendChild(el);
   }
 
@@ -536,6 +536,7 @@ function initVideoPlayers() {
   const episodeEl = document.getElementById("cinema-episode");
   const titleEl = document.getElementById("cinema-title");
   const captionEl = document.getElementById("cinema-caption");
+  const statusEl = document.getElementById("cinema-video-status");
   const thumbCards = Array.from(document.querySelectorAll(".video-thumb-card"));
   const bgMusic = document.getElementById("bg-music");
 
@@ -587,7 +588,26 @@ function initVideoPlayers() {
   mainVideo.addEventListener("ended", syncPlayState);
   mainVideo.addEventListener("volumechange", syncVolumeState);
 
+  mainVideo.addEventListener("loadstart", () => {
+    if (statusEl && mainVideo.readyState === 0) {
+      statusEl.textContent = "Memuat video...";
+      statusEl.hidden = false;
+    }
+  });
+
+  mainVideo.addEventListener("waiting", () => {
+    if (statusEl) {
+      statusEl.textContent = "Buffering video...";
+      statusEl.hidden = false;
+    }
+  });
+
+  mainVideo.addEventListener("canplay", () => {
+    if (statusEl) statusEl.hidden = true;
+  });
+
   mainVideo.addEventListener("loadedmetadata", () => {
+    if (statusEl) statusEl.hidden = true;
     if (durationEl) {
       durationEl.textContent = formatMediaTime(mainVideo.duration);
     }
@@ -597,6 +617,14 @@ function initVideoPlayers() {
     if (currentTimeEl) {
       currentTimeEl.textContent = "00:00";
     }
+  });
+
+  mainVideo.addEventListener("error", () => {
+    if (statusEl) {
+      statusEl.textContent = "Video sedang tidak dapat dimuat. Silakan pilih klip lain atau coba tekan Putar lagi.";
+      statusEl.hidden = false;
+    }
+    syncPlayState();
   });
 
   mainVideo.addEventListener("timeupdate", () => {
@@ -684,21 +712,26 @@ function initVideoPlayers() {
 
       thumbCards.forEach((item) => item.classList.toggle("is-active", item === card));
 
-      const sourceEl = mainVideo.querySelector("source");
-      const targetSrc = `${src}#t=0.1`;
+      const encodedSrc = encodeURI(src);
 
       mainVideo.pause();
       syncPlayState();
+      if (statusEl) {
+        statusEl.textContent = "Memuat video...";
+        statusEl.hidden = false;
+      }
 
       window.clearTimeout(switchTimerId);
       if (cinemaScreen) cinemaScreen.classList.add("is-switching");
 
       switchTimerId = window.setTimeout(() => {
-        if (sourceEl) {
-          sourceEl.setAttribute("src", targetSrc);
+        const poster = card.getAttribute("data-poster");
+        if (poster) {
+          mainVideo.setAttribute("poster", poster);
         } else {
-          mainVideo.src = targetSrc;
+          mainVideo.removeAttribute("poster");
         }
+        mainVideo.src = encodedSrc;
         mainVideo.load();
 
         if (episodeEl) episodeEl.textContent = card.getAttribute("data-episode") || "";
@@ -707,11 +740,15 @@ function initVideoPlayers() {
 
         if (cinemaScreen) cinemaScreen.classList.remove("is-switching");
 
+        mainVideo.play().catch(() => {
+          syncPlayState();
+        });
+
         const stage = document.getElementById("cinema-stage");
         if (stage && window.innerWidth <= 768) {
           stage.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      }, 210);
+      }, 140);
     });
   });
 
@@ -806,6 +843,7 @@ function initSplashMusic() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let isSeeking = false;
   let vizRafId = 0;
+  let lastVizTick = 0;
   let lastSavedTick = 0;
 
   // Pulihkan preferensi volume & mode ringkas antarhalaman
@@ -822,8 +860,8 @@ function initSplashMusic() {
 
   applyMinimized(sessionStorage.getItem("musicMinimized") === "true");
 
-  function drawVisualizer() {
-    if (bgMusic.paused || reducedMotion) {
+  function drawVisualizer(now = 0) {
+    if (bgMusic.paused || reducedMotion || document.hidden) {
       vizBars.forEach((bar) => {
         bar.style.height = "4px";
       });
@@ -831,12 +869,15 @@ function initSplashMusic() {
       return;
     }
 
-    const t = bgMusic.currentTime * 5.2;
-    vizBars.forEach((bar, i) => {
-      const wave = Math.abs(Math.sin(t + i * 0.85) * 0.65 + Math.cos(t * 0.7 - i * 1.1) * 0.35);
+    if (now - lastVizTick >= 80) {
+      lastVizTick = now;
+      const t = bgMusic.currentTime * 5.2;
       const maxH = player.classList.contains("is-minimized") ? 14 : 20;
-      bar.style.height = `${Math.round(4 + wave * (maxH - 4))}px`;
-    });
+      vizBars.forEach((bar, i) => {
+        const wave = Math.abs(Math.sin(t + i * 0.85) * 0.65 + Math.cos(t * 0.7 - i * 1.1) * 0.35);
+        bar.style.height = `${Math.round(4 + wave * (maxH - 4))}px`;
+      });
+    }
     vizRafId = window.requestAnimationFrame(drawVisualizer);
   }
 
@@ -889,7 +930,14 @@ function initSplashMusic() {
   });
 
   bgMusic.addEventListener("volumechange", () => {
-    syncVolumeUI();
+    document.addEventListener("visibilitychange", () => {
+    document.body.classList.toggle("is-page-hidden", document.hidden);
+    if (!document.hidden && !bgMusic.paused && !reducedMotion && !vizRafId) {
+      vizRafId = window.requestAnimationFrame(drawVisualizer);
+    }
+  });
+
+  syncVolumeUI();
     sessionStorage.setItem("musicVolume", String(bgMusic.volume));
     sessionStorage.setItem("musicMuted", bgMusic.muted ? "true" : "false");
   });
@@ -957,6 +1005,13 @@ function initSplashMusic() {
     const val = parseFloat(volumeBar.value);
     bgMusic.volume = val;
     bgMusic.muted = val === 0;
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    document.body.classList.toggle("is-page-hidden", document.hidden);
+    if (!document.hidden && !bgMusic.paused && !reducedMotion && !vizRafId) {
+      vizRafId = window.requestAnimationFrame(drawVisualizer);
+    }
   });
 
   syncVolumeUI();
@@ -1062,9 +1117,9 @@ function initOpeningEffects(splash) {
   if (ambiance && !reducedMotion) {
     const fragment = document.createDocumentFragment();
     const isMobile = window.innerWidth <= 640;
-    const heartCount = isMobile ? 6 : 10;
-    const lightCount = isMobile ? 8 : 14;
-    const petalCount = isMobile ? 6 : 10;
+    const heartCount = isMobile ? 3 : 7;
+    const lightCount = isMobile ? 4 : 10;
+    const petalCount = isMobile ? 3 : 7;
 
     for (let i = 0; i < heartCount; i += 1) {
       const heart = document.createElement("span");
@@ -1408,6 +1463,21 @@ function initFinalSurprise() {
 
   if (!envelopeEl || !openBtn || !finalCard) return;
 
+  const surpriseStage = envelopeEl.closest(".final-surprise-stage");
+  if (surpriseStage && "IntersectionObserver" in window) {
+    const stageObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          surpriseStage.classList.toggle("is-in-view", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.05 }
+    );
+    stageObserver.observe(surpriseStage);
+  } else if (surpriseStage) {
+    surpriseStage.classList.add("is-in-view");
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fullLeadText = typingEl ? typingEl.getAttribute("data-text") || typingEl.textContent.trim() : "";
   const revealSteps = Array.from(finalCard.querySelectorAll(".final-reveal-step"));
@@ -1638,14 +1708,8 @@ function initRomanticRevisit() {
   }
 
   if (greetingEl) {
-    const hour = new Date().getHours();
-    let timeText = "Selamat Malam";
-    if (hour >= 4 && hour < 11) timeText = "Selamat Pagi";
-    else if (hour >= 11 && hour < 15) timeText = "Selamat Siang";
-    else if (hour >= 15 && hour < 18) timeText = "Selamat Sore";
-
     const visitLabel = visits > 1 ? ` • Kenangan ini sudah dibuka ${visits}x` : " • Dibuat tulus untukmu";
-    greetingEl.textContent = `${timeText}, Windy ♥${visitLabel}`;
+    greetingEl.textContent = `hlow windyyy ♥${visitLabel}`;
   }
 
   if (whisperQuoteEl && shuffleWhisperBtn) {
