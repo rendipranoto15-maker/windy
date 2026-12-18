@@ -1388,9 +1388,23 @@ function initMemoryTimeline() {
   });
 
   let rafPending = false;
+  let timelineInView = true;
+
+  if ("IntersectionObserver" in window) {
+    const tlObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          timelineInView = entry.isIntersecting;
+        });
+      },
+      { rootMargin: "120px 0px" }
+    );
+    tlObserver.observe(section);
+  }
 
   function updateTimelineProgress() {
     rafPending = false;
+    if (!timelineInView) return;
     const viewportMid = window.innerHeight * 0.48;
     const rect = container.getBoundingClientRect();
 
@@ -1638,12 +1652,22 @@ function initSinglePageNavigation() {
   }
 
   let rafPending = false;
+  let cachedDocHeight = 0;
+  let cachedSectionTops = [];
+
+  function measureLayout() {
+    cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    cachedSectionTops = sections.map((sec) => ({
+      id: sec.id,
+      label: sec.getAttribute("data-nav-label") || "",
+      top: sec.offsetTop
+    }));
+  }
 
   function updateScrollState() {
     rafPending = false;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+    const pct = Math.min(100, Math.max(0, Math.round((scrollTop / cachedDocHeight) * 100)));
 
     if (progressFill) {
       progressFill.style.width = `${pct}%`;
@@ -1653,17 +1677,17 @@ function initSinglePageNavigation() {
       backToTopBtn.hidden = scrollTop < 320;
     }
 
-    if (!sections.length) return;
+    if (!cachedSectionTops.length) return;
     const probeY = scrollTop + window.innerHeight * 0.3;
-    let currentSection = sections[0];
-    for (let i = 0; i < sections.length; i += 1) {
-      if (sections[i].offsetTop <= probeY) {
-        currentSection = sections[i];
+    let currentSection = cachedSectionTops[0];
+    for (let i = 0; i < cachedSectionTops.length; i += 1) {
+      if (cachedSectionTops[i].top <= probeY) {
+        currentSection = cachedSectionTops[i];
       }
     }
 
     const activeId = currentSection.id;
-    const label = currentSection.getAttribute("data-nav-label") || "";
+    const label = currentSection.label;
     if (navPill && label) {
       navPill.textContent = label;
     }
@@ -1685,8 +1709,15 @@ function initSinglePageNavigation() {
     window.requestAnimationFrame(updateScrollState);
   }
 
+  function onResizeOrLoad() {
+    measureLayout();
+    requestScrollUpdate();
+  }
+
+  measureLayout();
+  window.addEventListener("load", onResizeOrLoad);
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", onResizeOrLoad, { passive: true });
   updateScrollState();
 }
 
@@ -1708,8 +1739,7 @@ function initRomanticRevisit() {
   }
 
   if (greetingEl) {
-    const visitLabel = visits > 1 ? ` • Kenangan ini sudah dibuka ${visits}x` : " • Dibuat tulus untukmu";
-    greetingEl.textContent = `hlow windyyy ♥${visitLabel}`;
+    greetingEl.textContent = "hlow windyyy ♥ • Dibuat tulus untukmu";
   }
 
   if (whisperQuoteEl && shuffleWhisperBtn) {
@@ -1835,8 +1865,26 @@ function initVerticalMessages() {
   if (!nav) return;
 
   let rafPending = false;
+  let messagesInView = true;
+
+  if ("IntersectionObserver" in window) {
+    const msgSection = document.getElementById("romantic-messages");
+    if (msgSection) {
+      const msgObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            messagesInView = entry.isIntersecting;
+          });
+        },
+        { rootMargin: "120px 0px" }
+      );
+      msgObserver.observe(msgSection);
+    }
+  }
+
   function syncActiveMessage() {
     rafPending = false;
+    if (!messagesInView) return;
     const probeY = window.innerHeight * 0.35;
     let activeIndex = 0;
     let bestDist = Infinity;
