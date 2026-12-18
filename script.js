@@ -5,6 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initSplashMusic();
   initMobileNav();
+  initSinglePageNavigation();
   initPageTransitions();
   initMemoryTimeline();
   initFinalSurprise();
@@ -1177,7 +1178,7 @@ function initPageTransitions() {
 function initScrollReveal() {
   const targets = Array.from(
     document.querySelectorAll(
-      ".page-header, .hero-card, .quote-card:not(.love-letter-card), .closing-card:not(.final-letter-card), .filter-bar, .gallery-item, .cinema-stage, .video-thumb-card, .timeline-item, .favorite-section .section-header, .cinema-playlist-section .section-header, .page-nav-actions"
+      ".page-header, .hero-card, .message-vertical-card, .quote-card:not(.love-letter-card), .closing-card:not(.final-letter-card), .music-callout-card, .final-closing-card, .filter-bar, .gallery-item, .cinema-stage, .video-thumb-card, .timeline-item, .favorite-section .section-header, .cinema-playlist-section .section-header, .page-nav-actions"
     )
   );
   if (!targets.length) return;
@@ -1490,6 +1491,92 @@ function initFinalSurprise() {
       triggerRoseShower(22);
     });
   }
+}
+
+/**
+ * Mengatur Single Page Scrolling: scroll progress bar, active section spy, tombol back-to-top, dan tombol fokus musik
+ */
+function initSinglePageNavigation() {
+  if (!document.body.classList.contains("single-page")) return;
+
+  const progressFill = document.getElementById("scroll-progress-fill");
+  const navPill = document.getElementById("nav-current-pill");
+  const navLinks = Array.from(document.querySelectorAll("#nav-menu a[data-section]"));
+  const sections = Array.from(document.querySelectorAll(".sp-section[id]"));
+  const backToTopBtn = document.getElementById("back-to-top");
+  const musicFocusBtn = document.getElementById("music-focus-btn");
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if (musicFocusBtn) {
+    musicFocusBtn.addEventListener("click", () => {
+      const playBtn = document.getElementById("music-play-btn");
+      const miniPlayBtn = document.getElementById("music-mini-play");
+      const player = document.getElementById("music-player");
+      if (player) player.hidden = false;
+      if (playBtn) {
+        playBtn.click();
+      } else if (miniPlayBtn) {
+        miniPlayBtn.click();
+      }
+    });
+  }
+
+  let rafPending = false;
+
+  function updateScrollState() {
+    rafPending = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+    if (progressFill) {
+      progressFill.style.width = `${pct}%`;
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.hidden = scrollTop < 320;
+    }
+
+    if (!sections.length) return;
+    const probeY = scrollTop + window.innerHeight * 0.3;
+    let currentSection = sections[0];
+    for (let i = 0; i < sections.length; i += 1) {
+      if (sections[i].offsetTop <= probeY) {
+        currentSection = sections[i];
+      }
+    }
+
+    const activeId = currentSection.id;
+    const label = currentSection.getAttribute("data-nav-label") || "";
+    if (navPill && label) {
+      navPill.textContent = label;
+    }
+
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute("data-section") === activeId;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function requestScrollUpdate() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateScrollState);
+  }
+
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  updateScrollState();
 }
 
 /**

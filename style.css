@@ -3342,6 +3342,104 @@ body.is-entering-site main.container {
   padding-bottom: 5.5rem;
 }
 
+/* =========================================================
+   Single Page Scrolling Architecture (Mobile-First)
+   ========================================================= */
+.sp-section {
+  padding-top: 3.5rem;
+  scroll-margin-top: 76px;
+}
+
+.sp-section:first-child {
+  padding-top: 0;
+}
+
+.messages-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.message-vertical-card {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.music-callout-section {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.music-callout-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(155deg, rgba(255, 250, 252, 0.96), rgba(253, 234, 241, 0.92));
+}
+
+.music-callout-card .chapter-badge {
+  margin-bottom: 0.65rem;
+}
+
+.final-closing-section {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.final-closing-card {
+  text-align: center;
+  padding: 2.25rem 1.65rem;
+  background: linear-gradient(160deg, rgba(255, 252, 253, 0.97), rgba(247, 212, 225, 0.42));
+}
+
+.final-closing-card .chapter-badge {
+  margin-bottom: 0.75rem;
+}
+
+.final-closing-card .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.back-to-top {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1450;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rose-gold);
+  background: rgba(255, 250, 252, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--burgundy);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(61, 12, 36, 0.16);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+}
+
+.back-to-top:hover {
+  background-color: var(--pink-aksen);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 380px) {
+  .gallery-masonry {
+    column-count: 1;
+  }
+
+  .gallery-grid,
+  .gallery-grid--favorites {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsif Tablet & Laptop Kecil */
 @media (max-width: 900px) {
   .gallery-masonry {
@@ -3482,6 +3580,40 @@ body.is-entering-site main.container {
 
   .timeline-desc {
     font-size: 0.86rem;
+  }
+
+  .sp-section {
+    padding-top: 2.25rem;
+    scroll-margin-top: 62px;
+  }
+
+  .messages-stack {
+    gap: 1.35rem;
+  }
+
+  .message-vertical-card {
+    padding: 1.35rem 1.05rem;
+  }
+
+  .cinema-stage {
+    margin-bottom: 2rem;
+  }
+
+  .cinema-card {
+    padding: 0.75rem;
+    border-radius: 16px;
+  }
+
+  .cinema-screen {
+    border-radius: 12px;
+  }
+
+  .back-to-top {
+    left: 12px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
   }
 
   .final-letter-card {

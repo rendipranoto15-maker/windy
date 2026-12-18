@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -19,8 +19,8 @@
   </script>
 </head>
 
-<body>
-  <!-- Layar Pembuka Cinematic Romantic (Splash Screen) -->
+<body class="single-page">
+  <!-- 1. Opening Cinematic (Splash Screen Overlay) -->
   <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
     <div id="splash-ambiance" class="splash-ambiance" aria-hidden="true"></div>
     <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
@@ -43,77 +43,576 @@
     </div>
   </div>
 
-  <!-- Audio Latar -->
+  <!-- Audio Latar (Tidak terputus saat scrolling) -->
   <audio id="bg-music" loop preload="auto">
     <source src="assets/lagu.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Tombol Kontrol Musik Melayang -->
+  <!-- Placeholder untuk Dynamic Glassmorphism Music Player (Tahap 6) -->
   <button id="music-toggle" type="button" class="music-toggle" hidden aria-label="Putar atau jeda musik">
     ⏸️ Jeda Lagu
   </button>
 
+  <!-- Navbar Sticky Mobile-First + Indikator Progres Scrolling -->
   <header class="navbar">
     <nav class="nav-container" aria-label="Navigasi utama">
-      <a href="index.html" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
+      <a href="#opening" class="nav-brand"><span class="nav-brand-heart" aria-hidden="true">&hearts;</span> Pesan Terakhir</a>
       <div class="nav-mobile-meta">
-        <span class="nav-current-pill">1/5 &bull; Beranda</span>
+        <span id="nav-current-pill" class="nav-current-pill">Opening</span>
         <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"
           aria-label="Buka menu navigasi">
           <span></span><span></span><span></span>
         </button>
       </div>
       <ul id="nav-menu" class="nav-links">
-        <li><a href="index.html" class="active" aria-current="page">❤️</a></li>
-        <li><a href="halaman2.html">Pesan &amp; Kesan</a></li>
-        <li><a href="halaman3.html">Foto</a></li>
-        <li><a href="halaman4.html">Video</a></li>
-        <li><a href="halaman5.html">Penutup</a></li>
+        <li><a href="#opening" class="active" data-section="opening" aria-current="page">❤️ Opening</a></li>
+        <li><a href="#romantic-messages" data-section="romantic-messages">Pesan</a></li>
+        <li><a href="#memories-gallery" data-section="memories-gallery">Foto</a></li>
+        <li><a href="#video-memories" data-section="video-memories">Video</a></li>
+        <li><a href="#journey-timeline" data-section="journey-timeline">Timeline</a></li>
+        <li><a href="#final-surprise" data-section="final-surprise">Kejutan</a></li>
       </ul>
     </nav>
     <div class="story-progress" aria-hidden="true">
-      <span class="story-progress-fill" style="width: 20%"></span>
+      <span id="scroll-progress-fill" class="story-progress-fill" style="width: 0%"></span>
     </div>
   </header>
 
-  <main class="container fade-in">
-    <section class="card hero-card">
+  <main class="container fade-in single-page-main">
+    <!-- =========================================================
+         BAGIAN 1: OPENING CINEMATIC
+         ========================================================= -->
+    <section id="opening" class="sp-section" data-nav-label="Opening">
+      <section class="card hero-card">
+        <header class="page-header">
+          <span class="chapter-badge">Chapter 01 &bull; Opening</span>
+          <h1 class="page-title">Untuk Windy Juliyanti, yang Selalu Cantik di Setiap Saat</h1>
+          <p class="page-subtitle">Sebuah kenangan dan pesan terakhir yang sederhana, tulus dari aku, Rendi.</p>
+        </header>
+
+        <div class="romantic-divider" aria-hidden="true"><span>✦</span></div>
+
+        <p class="hero-text">
+          Terima kasih sudah meluangkan waktumu untuk membuka halaman ini. Di sini, aku ingin menitipkan
+          kata-kata yang sudah aku buat, potongan foto kenangan, serta video singkat yang kubuat khusus untuk terakhir
+          kalinya. Semoga saat suatu hari kamu teringat atau sedang merindukan cerita kita, tempat kecil ini selalu mudah
+          kamu buka untuk mengenang semuanya kembali dengan hangat. Terima kasih yaaaps 🩷.
+        </p>
+
+        <div class="hero-photo-wrap">
+          <img src="assets/foto-utama.jpg" decoding="async"
+            alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink" class="hero-photo">
+        </div>
+
+        <div class="actions-row page-nav-actions">
+          <a href="#romantic-messages" class="btn">Mulai Membaca Pesan &darr;</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 2: ROMANTIC MESSAGES (KARTU VERTIKAL)
+         ========================================================= -->
+    <section id="romantic-messages" class="sp-section" data-nav-label="Pesan" aria-labelledby="messages-heading">
       <header class="page-header">
-        <span class="chapter-badge">Chapter 01 &bull; Halaman Utama</span>
-        <h1 class="page-title">Untuk Windy Juliyanti, yang Selalu Cantik di Setiap Saat</h1>
-        <p class="page-subtitle">Sebuah kenangan dan pesan terakhir yang sederhana, tulus dari aku, Rendi.</p>
+        <span class="chapter-badge">Chapter 02 &bull; Romantic Messages</span>
+        <h2 id="messages-heading" class="page-title">Final Chapter</h2>
+        <p class="page-subtitle">Kita sudah udahan ya, Windyyy?</p>
       </header>
+      <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
 
-      <div class="romantic-divider" aria-hidden="true"><span>✦</span></div>
+      <div class="messages-stack">
+        <!-- Pesan 1 -->
+        <article class="card love-letter-card message-vertical-card">
+          <div class="letter-top-meta">
+            <span class="letter-salutation">My Dearest Windy,</span>
+            <span class="quote-badge">1 / 5</span>
+          </div>
+          <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+          <blockquote class="quote-text">
+            <p>Haiii, Windy Juliyanti, 20 - Juli - 2005.</p>
+            <p>Pertama-tama, terima kasih banyak ya sudah sempat hadir di dalam hidupku. Mengenalmu memang bukan bagian
+              dari rencanaku, tapi aku sungguh bersyukur dan bahagia pernah mengenalmu, meskipun hanya sebentar.</p>
+            <p>"jatuh cinta padamu adalah ketidaksengajaan yang jauh lebih indah dari ribuan hal yang pernah
+              kurencanakan"</p>
+            <p>Aku tidak pernah menyesal pernah mencintaimu. Justru aku sangat bersyukur pernah memiliki seseorang
+              seperti kamu di dalam hidupku.</p>
+            <p>Aku selalu senang setiap kali kita bercerita tentang hal-hal kecil. Terima kasih sudah mau mengenal
+              pribadiku yang tidak semua orang tahu, mendengarkan setiap cerita dan keluh kesahku, selalu memberi
+              dukungan, dan tetap ada di saat aku sedang terpuruk. Terima kasih juga sudah menjadi bagian dari proses
+              pendewasaanku, serta sudah begitu sabar menghadapi segala sikapku selama ini.</p>
+            <p>Aku menghargai keputusanmu dan yakin kamu sudah memilih jalan yang terbaik. Aku sudah berusaha sebaik
+              mungkin, namun kali ini aku sadar mungkin aku gagal menjadi sosok yang kamu inginkan, dan aku berusaha
+              ikhlas untuk semuanya. Aku tahu selama ini masih banyak salah, belum bisa sepenuhnya mengerti dan
+              memahamimu, bahkan mungkin sering merepotkan, membuatmu kesal, marah, atau merasa risih. Maafkan aku ya,
+              jika sikapku terkadang masih kekanak-kanakan, hanya ingin dimengerti, dan justru selalu menyakiti atau
+              membuatmu lelah.</p>
+            <p>Jujur, berat rasanya untuk menjadi asing denganmu, tapi aku tahu tugasku menemanimu telah usai dan aku
+              harus menghormati keputusanmu. Mulai kali ini, aku benar-benar akan berhenti menghubungimu dan memberimu
+              ruang sepenuhnya. Selamat tinggal untuk kisah kita—setelah ini tidak ada lagi aku dan kamu—dan selamat
+              melanjutkan perjalananmu.</p>
+            <p>Kamu baik-baik ya ke depannya. Jaga dirimu dengan baik dan hiduplah dengan bahagia setelah terlepas dari
+              hari-hari burukmu bersamaku. Jangan lagi salah memilih orang seperti diriku, carilah pengganti yang jauh
+              lebih baik dariku, dan jika kelak kamu sudah bersama dengan orang yang tepat, tolong jangan sia-siakan
+              dia. Semoga dengan kepergianku bisa membawa dampak yang lebih baik di kehidupanmu.</p>
+            <p>"Bahkan kalau semuanya palsu, setidaknya terima kasih karena pernah membuatku merasa dicintai"</p>
+            <p>Sekali lagi, terima kasih untuk semuanya dan maaf atas segala salah serta kurangku selama ini ya,
+              Windyyy.</p>
+          </blockquote>
+          <p class="quote-author">— Permintaan Maaf</p>
+        </article>
 
-      <p class="hero-text">
-        Terima kasih sudah meluangkan waktumu untuk membuka halaman ini. Di sini, aku ingin menitipkan
-        kata-kata yang sudah aku buat, potongan foto kenangan, serta video singkat yang kubuat khusus untuk terakhir
-        kalinya. Semoga saat suatu hari kamu teringat atau sedang merindukan cerita kita, tempat kecil ini selalu mudah
-        kamu buka untuk mengenang semuanya kembali dengan hangat. Terima kasih yaaaps 🩷.
-      </p>
+        <!-- Pesan 2 -->
+        <article class="card love-letter-card message-vertical-card">
+          <div class="letter-top-meta">
+            <span class="letter-salutation">Tentang Kita,</span>
+            <span class="quote-badge">2 / 5</span>
+          </div>
+          <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+          <blockquote class="quote-text">
+            <p>Kalau mengingat lagi perjalanan yang pernah kita lalui bersama, selalu ada rasa hangat yang tertinggal di
+              hati. Terima kasih sudah pernah mau mengenal pribadiku yang tidak semua orang tahu, dan sudah melangkah
+              bersamaku melewati banyak hari—baik di saat kita tertawa bersama maupun saat keadaan sedang tidak mudah.</p>
+            <p>Mulai dari obrolan ringan tentang hal-hal sederhana, candaan kecil yang bikin hari terasa lebih ringan,
+              hingga momen-momen yang mungkin terlihat biasa saja, semuanya justru menjadi kenangan yang sangat berharga
+              buatku. Setiap waktu yang pernah kita lewati punya ceritanya sendiri yang tidak akan mudah kulupakan.</p>
+            <p>Aku tidak akan melupakan hal-hal yang pernah kita lakukan bersama-sama.</p>
+            <p>"Dunia tidak perlu tahu kamu siapa, tapi dunia harus tahu kamu istimewa."</p>
+            <p>Meski kini cerita kita sudah selesai, semua kenangan baik yang pernah kita lalui bersama akan selalu
+              kusimpan rapi sebagai salah satu bagian terindah di dalam hidupku.</p>
+          </blockquote>
+          <p class="quote-author">— Kenangan</p>
+        </article>
 
-      <div class="hero-photo-wrap">
-        <img src="assets/foto-utama.jpg" decoding="async"
-          alt="Foto utama pembuka yang menampilkan momen spesial bernuansa pink" class="hero-photo">
-      </div>
+        <!-- Pesan 3 -->
+        <article class="card love-letter-card message-vertical-card">
+          <div class="letter-top-meta">
+            <span class="letter-salutation">Untukmu, Windy,</span>
+            <span class="quote-badge">3 / 5</span>
+          </div>
+          <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+          <blockquote class="quote-text">
+            <p>Terima kasih untuk semua hal baik yang pernah kamu berikan ke aku—untuk waktu yang kamu luangkan,
+              perhatianmu, tawa yang pernah kita bagi, serta semua kenangan yang sampai sekarang masih aku simpan dengan
+              baik.</p>
+            <p>Aku tidak tahu bagaimana akhir cerita kita nanti, tapi satu hal yang pasti: pernah mengenalmu adalah
+              salah satu bagian terindah yang akan selalu punya tempat tersendiri di ingatanku. Mungkin suatu saat aku
+              bisa terbiasa tanpa hadirmu, tapi aku tidak akan pernah lupa betapa hangatnya rasa saat bersama dirimu.
+              Terima kasih ya, sudah pernah menjadi seseorang yang begitu berarti buat aku 🤍.</p>
+            <p>Sebagai pesan terakhir dariku, jangan pernah tinggalkan kewajibanmu seperti salat dan berdoa ya. Jangan
+              telat makan juga, dan jaga pola makan serta istirahatmu supaya kamu selalu diberi kesehatan ke depannya.</p>
+            <p>"Terima kasih yaaa sudah selalu menjadi Windy yang pernah aku sayangi dan keluargamu sayangi. Kalau
+              duniamu lagi tidak baik-baik saja dan ada apa-apa, aku masih di sini kok, Windyyy."</p>
+            <p>Semangat yaaa cantik Windyyy, kamu hebat dan selalu keren setiap harinya. Kalau semua orang mengenalmu,
+              pasti semua orang akan bangga sama kamu yang sudah menjadi wanita hebat, kuat, dan kereennnnnn sampai saat
+              ini. Semoga langkahmu selalu dimudahkan, selalu dikelilingi oleh hal-hal baik, dan kamu bisa menemukan
+              kebahagiaan yang selama ini kamu cari ya, Windy. Jaga diri kamu baik-baik yaaa, Windyyyy.</p>
+          </blockquote>
+          <p class="quote-author">— Terima Kasih</p>
+        </article>
 
-      <div class="actions-row page-nav-actions">
-        <a href="#memory-timeline" class="btn btn-outline">Jelajahi Memory Timeline &darr;</a>
-        <a href="halaman2.html" class="btn">Di sini untuk lanjut ya, Cantik &rarr;</a>
+        <!-- Pesan 4 -->
+        <article class="card love-letter-card message-vertical-card">
+          <div class="letter-top-meta">
+            <span class="letter-salutation">Arsip Kenangan,</span>
+            <span class="quote-badge">4 / 5</span>
+          </div>
+          <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+          <blockquote class="quote-text">
+            <p>Ini link Google Drive tempat aku menyimpan semua kenangan yang pernah kita lalui bersama—setiap
+              tawa, cerita kecil, dan momen yang dulu sempat bikin hari-hari terasa begitu hidup. Kalau suatu hari nanti
+              kamu sudah sempat menghapus semua foto dan video kita, ruang kecil ini tetap ada supaya kamu masih bisa
+              menengoknya kapan saja kamu mau. Aksesnya juga terbuka buat kamu edit kok, Windy—kalau suatu saat ada
+              cerita atau kenangan baru yang ingin kamu tambahkan di dalamnya, tempat itu akan selalu siap menerimanya.</p>
+          </blockquote>
+          <div class="quote-actions">
+            <a href="https://drive.google.com/drive/folders/1GTmJH_L1l-PZxsnFhhN9flPjMHuqvro5?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="btn">Klik di Sini ya, Cantikkk &rarr;</a>
+          </div>
+          <p class="quote-author">— Arsip Kenangan</p>
+        </article>
+
+        <!-- Pesan 5 -->
+        <article class="card love-letter-card message-vertical-card">
+          <div class="letter-top-meta">
+            <span class="letter-salutation">Selalu,</span>
+            <span class="quote-badge">5 / 5</span>
+          </div>
+          <div class="letter-ornament" aria-hidden="true"><span>♥</span></div>
+          <blockquote class="quote-text">❤️ 🥰 😍 I LOVE YOUUUU 🫶 💕 💖</blockquote>
+          <blockquote class="quote-text">TERIMA KASIH YAAAAA</blockquote>
+        </article>
       </div>
     </section>
 
-    <!-- Our Memory Timeline (Tahap 7) -->
-    <section id="memory-timeline" class="timeline-section" aria-labelledby="timeline-heading">
+    <!-- =========================================================
+         BAGIAN 3: OUR MEMORIES GALLERY (18 FOTO)
+         ========================================================= -->
+    <section id="memories-gallery" class="sp-section" data-nav-label="Foto" aria-labelledby="gallery-heading">
       <header class="page-header">
-        <span class="chapter-badge">Our Memory Timeline</span>
+        <span class="chapter-badge">Chapter 03 &bull; Our Memories Gallery</span>
+        <h2 id="gallery-heading" class="page-title">Galeri Foto Kenangan</h2>
+        <p class="page-subtitle">Bisa diklik fotonya ya, Windyyy, atau pilih kategori momen di bawah.</p>
+      </header>
+
+      <div class="filter-bar" role="group" aria-label="Filter kategori foto">
+        <button type="button" class="filter-btn is-active" data-filter="all">Semua (18)</button>
+        <button type="button" class="filter-btn" data-filter="photobooth">Photo Booth (6)</button>
+        <button type="button" class="filter-btn" data-filter="kebun-raya">Kebun Raya Bogor (3)</button>
+        <button type="button" class="filter-btn" data-filter="makan">Makan Bersama (6)</button>
+        <button type="button" class="filter-btn" data-filter="favorit">Terfavorit (3)</button>
+      </div>
+      <p id="gallery-status" class="gallery-status" aria-live="polite">Menampilkan semua 18 foto kenangan</p>
+
+      <section id="main-gallery" class="gallery-masonry" aria-label="Daftar foto kenangan">
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-1.jpg" width="1024" height="682" loading="lazy" decoding="async"
+              alt="Foto Booth kenangan berdua membentuk hati">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth First Time</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-2.jpg" width="682" height="1024" loading="lazy" decoding="async"
+              alt="Foto Booth potret berdua tersenyum hangat">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth Blok-M</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-3.jpg" width="500" height="750" loading="lazy" decoding="async"
+              alt="Foto Booth momen seru di dalam lift">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-4.jpg" width="682" height="1024" loading="lazy" decoding="async"
+              alt="Foto Booth bertema pink yang manis">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth Couple AEON</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-5.jpg" width="682" height="1024" loading="lazy" decoding="async"
+              alt="Foto Booth tatapan hangat berdua">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth Blok-M</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="photobooth">
+          <span class="gallery-photo-frame">
+            <img src="assets/foto-booth-6.jpg" width="500" height="750" loading="lazy" decoding="async"
+              alt="Foto Booth pose semangat berdua di dalam lift">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Photo Booth Summarecon Bekasi</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="kebun-raya">
+          <span class="gallery-photo-frame">
+            <img src="assets/kebun-raya-2.jpg" width="769" height="1024" loading="lazy" decoding="async"
+              alt="Momen seru naik skuter listrik di Kebun Raya Bogor">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Kebun Raya Bogor</span>
+        </button>
+
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="kebun-raya">
+          <span class="gallery-photo-frame">
+            <img src="assets/kebun-raya-1.jpg" width="769" height="1024" loading="lazy" decoding="async"
+              alt="Momen hangat di Kebun Raya Bogor dengan buket bunga dan kue">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Kebun Raya Bogor</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="kebun-raya">
+          <span class="gallery-photo-frame">
+            <img src="assets/kebun-raya-3.jpg" width="769" height="1024" loading="lazy" decoding="async"
+              alt="Swafoto berdua memakai helm skuter di Kebun Raya Bogor">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Kebun Raya Bogor</span>
+        </button>
+
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-1.jpg" width="1024" height="576" loading="lazy" decoding="async"
+              alt="Momen makan bersama kue berdua">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan di Cafe Komun</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-2.jpg" width="1024" height="576" loading="lazy" decoding="async"
+              alt="Momen makan bersama malam hari di area outdoor">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan Wizzmie</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-3.jpg" width="1024" height="769" loading="lazy" decoding="async"
+              alt="Swafoto berdua saat makan bersama di restoran">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan Sushi</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-4.jpg" width="1024" height="576" loading="lazy" decoding="async"
+              alt="Momen hangat makan bersama di tempat makan">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan di Marakas Ramen</span>
+        </button>
+
+        <button type="button" class="gallery-item" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-6.jpg" width="1024" height="576" loading="lazy" decoding="async"
+              alt="Swafoto berdua saat makan malam bersama">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan Waroeng Steak</span>
+        </button>
+
+        <button type="button" class="gallery-item gallery-item--polaroid" data-category="makan">
+          <span class="gallery-photo-frame">
+            <img src="assets/makan-bersama-5.jpg" width="1024" height="769" loading="lazy" decoding="async"
+              alt="Momen santai makan bersama di kafe">
+            <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+          </span>
+          <span class="gallery-caption">Makan untuk Terakhir Kalinya</span>
+        </button>
+      </section>
+
+      <section id="favorite-section" class="favorite-section" aria-labelledby="favorite-title">
+        <header class="section-header">
+          <h3 id="favorite-title" class="section-title">Foto Terfavorit Akuuu</h3>
+          <p class="section-subtitle">Tiga foto spesial yang selalu menjadi favoritku tersendiri.</p>
+        </header>
+
+        <div class="gallery-grid gallery-grid--favorites" aria-label="Daftar foto terfavorit">
+          <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+            <span class="gallery-photo-frame">
+              <img src="assets/favorit-1.jpg" width="576" height="1024" loading="lazy" decoding="async"
+                alt="Foto terfavorit pertama memegang buket bunga pink">
+              <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+            </span>
+            <span class="gallery-caption">Foto Terfavorit</span>
+          </button>
+
+          <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+            <span class="gallery-photo-frame">
+              <img src="assets/favorit-2.jpg" width="576" height="1024" loading="lazy" decoding="async"
+                alt="Foto terfavorit kedua swafoto manis">
+              <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+            </span>
+            <span class="gallery-caption">Foto Terfavorit</span>
+          </button>
+
+          <button type="button" class="gallery-item gallery-item--polaroid" data-category="favorit">
+            <span class="gallery-photo-frame">
+              <img src="assets/favorit-3.jpg" width="540" height="960" loading="lazy" decoding="async"
+                alt="Foto terfavorit ketiga memeluk boneka pink">
+              <span class="gallery-hover-pill" aria-hidden="true">Lihat Foto &hearts;</span>
+            </span>
+            <span class="gallery-caption">Foto Terfavorit</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 4: VIDEO MEMORIES CINEMATIC
+         ========================================================= -->
+    <section id="video-memories" class="sp-section" data-nav-label="Video" aria-labelledby="video-heading">
+      <header class="page-header">
+        <span class="chapter-badge">Chapter 04 &bull; Video Memories</span>
+        <h2 id="video-heading" class="page-title">Video Kenangan</h2>
+        <p class="page-subtitle">Putar klip singkat yang sudah aku buat yaaa, Windyyy, untuk mengenang kembali suasana yang
+          terekam. Terima kasih ❤️.</p>
+      </header>
+
+      <section id="cinema-stage" class="cinema-stage" aria-label="Pemutar video utama">
+        <div class="cinema-glow-backdrop" aria-hidden="true"></div>
+
+        <article class="card cinema-card">
+          <header class="cinema-header">
+            <div class="cinema-badge-row">
+              <span id="cinema-episode" class="cinema-episode">Episode 01 / 06</span>
+              <span class="cinema-doc-tag">Mini Documentary</span>
+            </div>
+            <h3 id="cinema-title" class="cinema-title">Kebun Raya Bogor</h3>
+            <p id="cinema-caption" class="cinema-caption">Klip 1 dari 6 &bull; Kebun Raya Bogor</p>
+          </header>
+
+          <div id="cinema-player-box" class="cinema-player-box">
+            <div id="cinema-screen" class="cinema-screen">
+              <video id="main-video" playsinline preload="metadata" aria-label="Pemutar video utama kenangan">
+                <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+                Browser Anda belum mendukung pemutar video HTML5.
+              </video>
+              <button id="cinema-center-play" type="button" class="cinema-center-play"
+                aria-label="Putar video">&#9654;</button>
+            </div>
+
+            <div class="cinema-controls" role="group" aria-label="Kontrol pemutaran video">
+              <button id="video-play-btn" type="button" class="cinema-ctrl-btn" aria-label="Putar video">&#9654; Putar</button>
+
+              <div class="cinema-seek-wrap">
+                <span id="video-current-time" class="cinema-time">00:00</span>
+                <input id="video-seek" type="range" class="cinema-range cinema-seek" min="0" max="100" value="0" step="0.1"
+                  aria-label="Posisi durasi video">
+                <span id="video-duration" class="cinema-time">00:00</span>
+              </div>
+
+              <div class="cinema-right-ctrls">
+                <button id="video-mute-btn" type="button" class="cinema-ctrl-btn cinema-ctrl-icon"
+                  aria-label="Bisukan atau nyalakan suara">🔊</button>
+                <input id="video-volume" type="range" class="cinema-range cinema-volume" min="0" max="1" step="0.05"
+                  value="1" aria-label="Atur volume video">
+                <button id="video-fullscreen-btn" type="button" class="cinema-ctrl-btn cinema-ctrl-icon"
+                  aria-label="Layar penuh">⛶</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="cinema-playlist-section" aria-labelledby="playlist-heading">
+        <header class="section-header">
+          <h3 id="playlist-heading" class="section-title">Daftar Klip Kenangan</h3>
+          <p class="section-subtitle">Pilih salah satu thumbnail untuk memutarnya di layar utama.</p>
+        </header>
+
+        <div class="video-playlist" role="list">
+          <button type="button" class="card video-thumb-card is-active" role="listitem"
+            data-src="assets/vidio 1.mp4" data-episode="Episode 01 / 06" data-title="Kebun Raya Bogor"
+            data-caption="Klip 1 dari 6 • Kebun Raya Bogor">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/vidio 1.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">01</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Kebun Raya Bogor</strong>
+              <span>Klip 1 dari 6</span>
+            </span>
+          </button>
+
+          <button type="button" class="card video-thumb-card" role="listitem"
+            data-src="assets/video 2.mp4" data-episode="Episode 02 / 06" data-title="Kebun Raya Bogor"
+            data-caption="Klip 2 dari 6 • Kebun Raya Bogor">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/video 2.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">02</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Kebun Raya Bogor</strong>
+              <span>Klip 2 dari 6</span>
+            </span>
+          </button>
+
+          <button type="button" class="card video-thumb-card" role="listitem"
+            data-src="assets/vidio 3.mp4" data-episode="Episode 03 / 06" data-title="Kebun Raya Bogor"
+            data-caption="Klip 3 dari 6 • Kebun Raya Bogor">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/vidio 3.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">03</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Kebun Raya Bogor</strong>
+              <span>Klip 3 dari 6</span>
+            </span>
+          </button>
+
+          <button type="button" class="card video-thumb-card" role="listitem"
+            data-src="assets/vidio 4.mp4" data-episode="Episode 04 / 06" data-title="Surya Kencana"
+            data-caption="Klip 4 dari 6 • Surya Kencana">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/vidio 4.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">04</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Surya Kencana</strong>
+              <span>Klip 4 dari 6</span>
+            </span>
+          </button>
+
+          <button type="button" class="card video-thumb-card" role="listitem"
+            data-src="assets/vidio 5.mp4" data-episode="Episode 05 / 06" data-title="Photo Booth Ikan"
+            data-caption="Klip 5 dari 6 • Photo Booth Ikan">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/vidio 5.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">05</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Photo Booth Ikan</strong>
+              <span>Klip 5 dari 6</span>
+            </span>
+          </button>
+
+          <button type="button" class="card video-thumb-card" role="listitem"
+            data-src="assets/vidio 6.mp4" data-episode="Episode 06 / 06" data-title="Photo Booth Ikan"
+            data-caption="Klip 6 dari 6 • Photo Booth Ikan">
+            <span class="video-thumb-media">
+              <video class="thumb-video" muted playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/vidio 6.mp4#t=0.1" type="video/mp4">
+              </video>
+              <span class="video-thumb-badge">06</span>
+              <span class="video-thumb-play" aria-hidden="true">&#9654;</span>
+            </span>
+            <span class="video-thumb-info">
+              <strong>Photo Booth Ikan</strong>
+              <span>Klip 6 dari 6</span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 5: OUR JOURNEY TIMELINE
+         ========================================================= -->
+    <section id="journey-timeline" class="sp-section timeline-section" data-nav-label="Timeline"
+      aria-labelledby="timeline-heading">
+      <header class="page-header">
+        <span class="chapter-badge">Chapter 05 &bull; Our Journey Timeline</span>
         <h2 id="timeline-heading" class="page-title">Jejak Kenangan Kita</h2>
         <p class="page-subtitle">Rangkaian momen yang tersimpan rapi—dari foto pertama hingga kenangan paling berkesan.</p>
       </header>
       <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
 
-      <!-- Indikator Posisi Timeline saat Scroll -->
       <div id="timeline-indicator" class="timeline-indicator" aria-live="polite">
         <div class="timeline-indicator-top">
           <span id="timeline-active-label" class="timeline-active-label">Momen 01 / 07 &bull; Photo Booth First Time</span>
@@ -338,13 +837,122 @@
           </div>
         </article>
       </div>
+    </section>
 
-      <div class="actions-row page-nav-actions">
-        <a href="halaman3.html" class="btn btn-outline">Buka Galeri Foto Lengkap</a>
-        <a href="halaman2.html" class="btn">Baca Pesan &amp; Kesan &rarr;</a>
+    <!-- =========================================================
+         BAGIAN 6: MUSIC PLAYER (COMPACT SOUNDTRACK NOTE)
+         ========================================================= -->
+    <section id="music-section" class="sp-section music-callout-section" data-nav-label="Musik"
+      aria-labelledby="music-heading">
+      <div class="card music-callout-card">
+        <span class="chapter-badge">Chapter 06 &bull; Our Soundtrack</span>
+        <h2 id="music-heading" class="section-title">Lagu Kenangan</h2>
+        <p class="section-subtitle">Musik latar selalu menemani di pojok bawah layar dan tidak terputus selama kamu membaca.</p>
+        <div class="actions-row">
+          <button id="music-focus-btn" type="button" class="btn btn-outline">Putar / Jeda Lagu di Bawah ♫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 7: SURPRISE & FINAL LOVE LETTER
+         ========================================================= -->
+    <section id="final-surprise" class="sp-section" data-nav-label="Kejutan" aria-label="Surat Penutup dan Kejutan Romantis">
+      <div class="final-surprise-stage">
+        <div id="final-surprise-ambiance" class="final-surprise-ambiance" aria-hidden="true"></div>
+        <div id="surprise-light-burst" class="surprise-light-burst" aria-hidden="true"></div>
+
+        <!-- Amplop Digital Kejutan Terakhir -->
+        <div id="final-envelope" class="envelope-wrapper final-envelope-wrapper">
+          <span class="chapter-badge">Chapter 07 &bull; Final Surprise</span>
+          <button id="open-final-envelope" type="button" class="envelope-btn final-envelope-btn"
+            aria-label="Buka amplop surat terakhir untuk Windy Juliyanti">
+            <span class="envelope-back"></span>
+            <span class="envelope-letter-preview">
+              <span class="envelope-preview-script">Windy Juliyanti</span>
+              <span class="envelope-preview-lines"></span>
+            </span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal" aria-hidden="true">♥</span>
+          </button>
+          <p class="envelope-recipient">A Final Letter For Windy Juliyanti</p>
+          <p class="envelope-cta">Sentuh amplop untuk membuka kejutan terakhir ♡</p>
+        </div>
+
+        <!-- Kartu Surat & Pesan Penutup -->
+        <article id="final-letter-card" class="card closing-card final-letter-card is-locked" aria-live="polite">
+          <div class="closing-icon" aria-hidden="true">&hearts;</div>
+
+          <header class="page-header">
+            <span class="chapter-badge">Chapter 07 &bull; Final Love Letter</span>
+            <p class="final-recipient-script">Windy Juliyanti</p>
+            <h2 class="page-title final-glow-title">TERIMA KASIH</h2>
+          </header>
+
+          <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
+
+          <div class="final-letter-body">
+            <p id="final-typing-message" class="closing-message final-handwriting-lead"
+              data-text="Semoga setiap kata, foto, dan video di website kecil ini bisa membawa senyuman dan rasa hangat di harimu. Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial.">
+              Semoga setiap kata, foto, dan video di website kecil ini bisa membawa senyuman dan
+              rasa hangat di harimu. Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial.
+            </p>
+
+            <p class="closing-message final-glow-quote final-reveal-step">
+              <strong>"Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah."</strong>
+            </p>
+
+            <p class="closing-message final-glow-quote final-reveal-step">
+              <strong>"Semoga kita bertemu di ketidaksengajaan berikutnya yaaa."</strong>
+            </p>
+
+            <p class="closing-signature final-signature-script final-reveal-step">Dengan ini, aku tidak akan melupakanmu dan kembalilah jika kamu ingin kembali.</p>
+          </div>
+
+          <div class="actions-row final-surprise-actions final-reveal-step">
+            <button id="replay-surprise-btn" type="button" class="btn btn-outline">Taburkan Kelopak Mawar Lagi 🌸</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 8: FINAL CLOSING
+         ========================================================= -->
+    <section id="final-closing" class="sp-section final-closing-section" data-nav-label="Penutup"
+      aria-labelledby="closing-heading">
+      <div class="card final-closing-card">
+        <span class="chapter-badge">Chapter 08 &bull; Final Closing</span>
+        <h2 id="closing-heading" class="section-title">Terima Kasih Sudah Membaca Hingga Akhir</h2>
+        <p class="closing-message">Semoga setiap kenangan baik di sini selalu membawa kehangatan untukmu, Windy Juliyanti.</p>
+        <div class="actions-row">
+          <a href="#opening" class="btn">Kembali ke Atas &uarr;</a>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- Tombol Mengambang Kembali ke Atas -->
+  <button id="back-to-top" type="button" class="back-to-top" hidden aria-label="Kembali ke atas">&uarr;</button>
+
+  <!-- Modal Perbesaran Foto (Lightbox) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="lightbox-caption">
+    <div class="lightbox-content">
+      <button id="lightbox-close" type="button" class="lightbox-close"
+        aria-label="Tutup pratinjau foto">&times;</button>
+      <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev"
+        aria-label="Foto sebelumnya">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next"
+        aria-label="Foto berikutnya">&rsaquo;</button>
+      <div class="lightbox-meta">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lightbox-counter" class="lightbox-counter"></p>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <span class="site-footer-ornament" aria-hidden="true">♥ &bull; ♥ &bull; ♥</span>
