@@ -3,9 +3,11 @@
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initRomanticRevisit();
   initSplashMusic();
   initMobileNav();
   initSinglePageNavigation();
+  initVerticalMessages();
   initPageTransitions();
   initMemoryTimeline();
   initFinalSurprise();
@@ -426,6 +428,23 @@ function initGalleryLightbox() {
     nextPhotoBtn.addEventListener("click", () => showLightboxAt(activeIndex + 1, true));
   }
 
+  const randomPhotoBtn = document.getElementById("random-photo-btn");
+  if (randomPhotoBtn) {
+    randomPhotoBtn.addEventListener("click", () => {
+      const visible = getVisibleItems();
+      const pool = visible.length ? visible : galleryItems;
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick.hidden) {
+        const allBtn = filterButtons.find((b) => b.getAttribute("data-filter") === "all");
+        if (allBtn) allBtn.click();
+        window.setTimeout(() => openLightboxForItem(pick), 220);
+      } else {
+        openLightboxForItem(pick);
+      }
+    });
+  }
+
   closeBtn.addEventListener("click", closeLightbox);
 
   lightbox.addEventListener("click", (event) => {
@@ -695,6 +714,19 @@ function initVideoPlayers() {
       }, 210);
     });
   });
+
+  const randomVideoBtn = document.getElementById("random-video-btn");
+  if (randomVideoBtn && thumbCards.length > 1) {
+    randomVideoBtn.addEventListener("click", () => {
+      const candidates = thumbCards.filter((card) => !card.classList.contains("is-active"));
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      if (chosen) {
+        chosen.click();
+        const stage = document.getElementById("cinema-stage");
+        if (stage) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
 
   syncPlayState();
   syncVolumeState();
@@ -998,7 +1030,15 @@ function initOpeningEffects(splash) {
   const cursorGlow = document.getElementById("cursor-glow");
 
   if (typingEl) {
-    const fullText = typingEl.getAttribute("data-text") || "";
+    const visitCount = parseInt(localStorage.getItem("windyVisitCount") || "1", 10);
+    const openingLines = [
+      typingEl.getAttribute("data-text") || "",
+      "Jatuh cinta padamu adalah ketidaksengajaan yang jauh lebih indah dari ribuan hal yang pernah kurencanakan.",
+      "Dunia tidak perlu tahu kamu siapa, tapi dunia harus tahu kamu istimewa.",
+      "Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah.",
+      "Hal-hal sederhana yang dirawat dengan tulus akan selalu punya tempat spesial di dalam hati."
+    ];
+    const fullText = openingLines[(Math.max(1, visitCount) - 1) % openingLines.length];
     if (reducedMotion) {
       typingEl.textContent = fullText;
       if (cursorCaret) cursorCaret.classList.add("is-done");
@@ -1214,7 +1254,7 @@ function initScrollReveal() {
  * Mengatur Our Memory Timeline (Tahap 7): indikator posisi scroll, garis timeline glowing, dan switcher foto
  */
 function initMemoryTimeline() {
-  const section = document.getElementById("memory-timeline");
+  const section = document.getElementById("journey-timeline") || document.getElementById("memory-timeline");
   const container = document.getElementById("timeline-container");
   const trackFill = document.getElementById("timeline-track-fill");
   const activeLabelEl = document.getElementById("timeline-active-label");
@@ -1270,13 +1310,14 @@ function initMemoryTimeline() {
 
       thumbBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       window.clearTimeout(switchTimer);
+      mainImg.removeAttribute("loading");
       mainImg.classList.add("is-switching");
       switchTimer = window.setTimeout(() => {
         mainImg.src = src;
         mainImg.alt = alt;
         if (subEl) subEl.textContent = subcaption;
         mainImg.classList.remove("is-switching");
-      }, 150);
+      }, 140);
     }
 
     thumbBtns.forEach((btn) => {
@@ -1577,6 +1618,193 @@ function initSinglePageNavigation() {
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", requestScrollUpdate, { passive: true });
   updateScrollState();
+}
+
+/**
+ * Sapaan romantis sesuai waktu, penghitung kunjungan hangat, kartu bisikan berganti, & percikan hati
+ */
+function initRomanticRevisit() {
+  const greetingEl = document.getElementById("romantic-greeting");
+  const whisperQuoteEl = document.getElementById("whisper-quote");
+  const shuffleWhisperBtn = document.getElementById("shuffle-whisper-btn");
+  const closingHeartBtn = document.getElementById("closing-heart-btn");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let visits = parseInt(localStorage.getItem("windyVisitCount") || "0", 10);
+  if (!sessionStorage.getItem("windyVisitCounted")) {
+    visits += 1;
+    localStorage.setItem("windyVisitCount", String(visits));
+    sessionStorage.setItem("windyVisitCounted", "true");
+  }
+
+  if (greetingEl) {
+    const hour = new Date().getHours();
+    let timeText = "Selamat Malam";
+    if (hour >= 4 && hour < 11) timeText = "Selamat Pagi";
+    else if (hour >= 11 && hour < 15) timeText = "Selamat Siang";
+    else if (hour >= 15 && hour < 18) timeText = "Selamat Sore";
+
+    const visitLabel = visits > 1 ? ` • Kenangan ini sudah dibuka ${visits}x` : " • Dibuat tulus untukmu";
+    greetingEl.textContent = `${timeText}, Windy ♥${visitLabel}`;
+  }
+
+  if (whisperQuoteEl && shuffleWhisperBtn) {
+    const whispers = [
+      '"Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah."',
+      '"Jatuh cinta padamu adalah ketidaksengajaan yang jauh lebih indah dari ribuan hal yang pernah kurencanakan."',
+      '"Dunia tidak perlu tahu kamu siapa, tapi dunia harus tahu kamu istimewa."',
+      '"Jangan pernah tinggalkan kewajibanmu seperti salat dan berdoa ya, dan jangan telat makan."',
+      '"Semoga langkahmu selalu dimudahkan, selalu dikelilingi oleh hal-hal baik, dan menemukan kebahagiaan yang kamu cari."',
+      '"Kalau duniamu lagi tidak baik-baik saja dan ada apa-apa, aku masih di sini kok, Windyyy."',
+      '"Semoga kita bertemu di ketidaksengajaan berikutnya yaaa."'
+    ];
+    let whisperIdx = Math.max(0, (visits - 1) % whispers.length);
+    whisperQuoteEl.textContent = whispers[whisperIdx];
+
+    shuffleWhisperBtn.addEventListener("click", () => {
+      whisperIdx = (whisperIdx + 1) % whispers.length;
+      whisperQuoteEl.classList.add("is-switching");
+      window.setTimeout(() => {
+        whisperQuoteEl.textContent = whispers[whisperIdx];
+        whisperQuoteEl.classList.remove("is-switching");
+      }, 190);
+    });
+  }
+
+  function burstMiniHearts(x, y) {
+    if (reducedMotion) return;
+    const dirs = [
+      [-24, -36],
+      [0, -48],
+      [24, -34],
+      [-14, -18],
+      [16, -20]
+    ];
+    dirs.forEach(([tx, ty], idx) => {
+      const h = document.createElement("span");
+      h.className = "mini-heart-burst";
+      h.textContent = idx % 2 === 0 ? "♥" : "🩷";
+      h.style.left = `${x}px`;
+      h.style.top = `${y}px`;
+      h.style.setProperty("--tx", `${tx}px`);
+      h.style.setProperty("--ty", `${ty}px`);
+      document.body.appendChild(h);
+      window.setTimeout(() => h.remove(), 920);
+    });
+  }
+
+  if (closingHeartBtn) {
+    closingHeartBtn.addEventListener("click", (event) => {
+      const rect = closingHeartBtn.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      burstMiniHearts(x, y);
+    });
+  }
+
+  document.querySelectorAll(".message-vertical-card").forEach((card) => {
+    card.addEventListener("dblclick", (event) => {
+      burstMiniHearts(event.clientX, event.clientY);
+    });
+  });
+}
+
+/**
+ * Mengatur navigasi 1/5–5/5 dan animasi typing halus untuk kartu pesan vertikal di Single Page
+ */
+function initVerticalMessages() {
+  const nav = document.getElementById("messages-nav");
+  const activeBadge = document.getElementById("messages-active-badge");
+  const cards = Array.from(document.querySelectorAll(".message-vertical-card[id]"));
+  if (!cards.length) return;
+
+  const dotBtns = nav ? Array.from(nav.querySelectorAll(".quote-dot[data-target]")) : [];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  dotBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.getAttribute("data-target"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  // Efek typing halus pada kalimat pembuka setiap kartu pesan saat masuk layar
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    cards.forEach((card) => {
+      const firstPara = card.querySelector(".quote-text p, .quote-text");
+      if (!firstPara) return;
+      const fullText = firstPara.textContent.trim();
+      if (!fullText || fullText.length > 140) return;
+      firstPara.dataset.fullText = fullText;
+    });
+
+    const typeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const card = entry.target;
+          typeObserver.unobserve(card);
+          const firstPara = card.querySelector(".quote-text p, .quote-text");
+          if (!firstPara || !firstPara.dataset.fullText || card.dataset.typed === "true") return;
+          card.dataset.typed = "true";
+          const text = firstPara.dataset.fullText;
+          firstPara.textContent = "";
+          let pos = 0;
+          const step = () => {
+            pos += 1;
+            firstPara.textContent = text.slice(0, pos);
+            if (pos < text.length) {
+              window.setTimeout(step, 24);
+            }
+          };
+          window.setTimeout(step, 120);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    cards.forEach((card) => typeObserver.observe(card));
+  }
+
+  if (!nav) return;
+
+  let rafPending = false;
+  function syncActiveMessage() {
+    rafPending = false;
+    const probeY = window.innerHeight * 0.35;
+    let activeIndex = 0;
+    let bestDist = Infinity;
+
+    cards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const dist = Math.abs(rect.top - probeY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeIndex = index;
+      }
+    });
+
+    const activeCard = cards[activeIndex];
+    if (activeBadge && activeCard) {
+      activeBadge.textContent = activeCard.getAttribute("data-msg-step") || `${activeIndex + 1} / ${cards.length}`;
+    }
+    dotBtns.forEach((btn, index) => {
+      btn.classList.toggle("is-active", index === activeIndex);
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(syncActiveMessage);
+    },
+    { passive: true }
+  );
+  syncActiveMessage();
 }
 
 /**

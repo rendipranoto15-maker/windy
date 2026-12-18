@@ -86,6 +86,7 @@
       <section class="card hero-card">
         <header class="page-header">
           <span class="chapter-badge">Chapter 01 &bull; Opening</span>
+          <p id="romantic-greeting" class="romantic-greeting"></p>
           <h1 class="page-title">Untuk Windy Juliyanti, yang Selalu Cantik di Setiap Saat</h1>
           <p class="page-subtitle">Sebuah kenangan dan pesan terakhir yang sederhana, tulus dari aku, Rendi.</p>
         </header>
@@ -121,9 +122,20 @@
       </header>
       <div class="romantic-divider" aria-hidden="true"><span>♥</span></div>
 
+      <div id="messages-nav" class="messages-quick-nav" aria-label="Navigasi pesan 1 sampai 5">
+        <span id="messages-active-badge" class="quote-badge">1 / 5</span>
+        <div class="messages-quick-dots">
+          <button type="button" class="quote-dot is-active" data-target="pesan-1" aria-label="Buka pesan 1 dari 5">1</button>
+          <button type="button" class="quote-dot" data-target="pesan-2" aria-label="Buka pesan 2 dari 5">2</button>
+          <button type="button" class="quote-dot" data-target="pesan-3" aria-label="Buka pesan 3 dari 5">3</button>
+          <button type="button" class="quote-dot" data-target="pesan-4" aria-label="Buka pesan 4 dari 5">4</button>
+          <button type="button" class="quote-dot" data-target="pesan-5" aria-label="Buka pesan 5 dari 5">5</button>
+        </div>
+      </div>
+
       <div class="messages-stack">
         <!-- Pesan 1 -->
-        <article class="card love-letter-card message-vertical-card">
+        <article id="pesan-1" class="card love-letter-card message-vertical-card" data-msg-step="1 / 5">
           <div class="letter-top-meta">
             <span class="letter-salutation">My Dearest Windy,</span>
             <span class="quote-badge">1 / 5</span>
@@ -163,7 +175,7 @@
         </article>
 
         <!-- Pesan 2 -->
-        <article class="card love-letter-card message-vertical-card">
+        <article id="pesan-2" class="card love-letter-card message-vertical-card" data-msg-step="2 / 5">
           <div class="letter-top-meta">
             <span class="letter-salutation">Tentang Kita,</span>
             <span class="quote-badge">2 / 5</span>
@@ -185,7 +197,7 @@
         </article>
 
         <!-- Pesan 3 -->
-        <article class="card love-letter-card message-vertical-card">
+        <article id="pesan-3" class="card love-letter-card message-vertical-card" data-msg-step="3 / 5">
           <div class="letter-top-meta">
             <span class="letter-salutation">Untukmu, Windy,</span>
             <span class="quote-badge">3 / 5</span>
@@ -212,7 +224,7 @@
         </article>
 
         <!-- Pesan 4 -->
-        <article class="card love-letter-card message-vertical-card">
+        <article id="pesan-4" class="card love-letter-card message-vertical-card" data-msg-step="4 / 5">
           <div class="letter-top-meta">
             <span class="letter-salutation">Arsip Kenangan,</span>
             <span class="quote-badge">4 / 5</span>
@@ -233,7 +245,7 @@
         </article>
 
         <!-- Pesan 5 -->
-        <article class="card love-letter-card message-vertical-card">
+        <article id="pesan-5" class="card love-letter-card message-vertical-card" data-msg-step="5 / 5">
           <div class="letter-top-meta">
             <span class="letter-salutation">Selalu,</span>
             <span class="quote-badge">5 / 5</span>
@@ -261,6 +273,7 @@
         <button type="button" class="filter-btn" data-filter="kebun-raya">Kebun Raya Bogor (3)</button>
         <button type="button" class="filter-btn" data-filter="makan">Makan Bersama (6)</button>
         <button type="button" class="filter-btn" data-filter="favorit">Terfavorit (3)</button>
+        <button id="random-photo-btn" type="button" class="filter-btn filter-btn--sparkle">Kejutan Foto ✨</button>
       </div>
       <p id="gallery-status" class="gallery-status" aria-live="polite">Menampilkan semua 18 foto kenangan</p>
 
@@ -499,6 +512,9 @@
         <header class="section-header">
           <h3 id="playlist-heading" class="section-title">Daftar Klip Kenangan</h3>
           <p class="section-subtitle">Pilih salah satu thumbnail untuk memutarnya di layar utama.</p>
+          <div class="cinema-playlist-actions">
+            <button id="random-video-btn" type="button" class="filter-btn filter-btn--sparkle">Putar Klip Acak ✨</button>
+          </div>
         </header>
 
         <div class="video-playlist" role="list">
@@ -923,9 +939,18 @@
     <section id="final-closing" class="sp-section final-closing-section" data-nav-label="Penutup"
       aria-labelledby="closing-heading">
       <div class="card final-closing-card">
+        <button id="closing-heart-btn" type="button" class="closing-icon closing-heart-btn"
+          aria-label="Kirim hati hangat">&hearts;</button>
         <span class="chapter-badge">Chapter 08 &bull; Final Closing</span>
         <h2 id="closing-heading" class="section-title">Terima Kasih Sudah Membaca Hingga Akhir</h2>
         <p class="closing-message">Semoga setiap kenangan baik di sini selalu membawa kehangatan untukmu, Windy Juliyanti.</p>
+
+        <div class="whisper-box">
+          <span class="whisper-label">Pengingat Hangat Untukmu</span>
+          <p id="whisper-quote" class="whisper-quote">"Mekarlah yang indah yaaa, meski nantinya layu kamu tetaplah bunga yang indah."</p>
+          <button id="shuffle-whisper-btn" type="button" class="filter-btn filter-btn--sparkle">Baca Kalimat Lainnya ♡</button>
+        </div>
+
         <div class="actions-row">
           <a href="#opening" class="btn">Kembali ke Atas &uarr;</a>
         </div>
